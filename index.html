@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMT ERP | EMT Precision (M) Sdn. Bhd.</title>
+<meta name="theme-color" content="#1C3F94">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EMT ERP">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF1F6;--surface:#FFFFFF;--ink:#18202F;--muted:#5A6479;--line:#D5DBE5;--chip:#EBEEF4;
+  --brand:#1C3F94;--brand-soft:#E6ECF8;--red:#D8261C;--ok:#2B7A57;--wait:#B06D0E;--bad:#B5372A;
+  --l-customer:#2B6CB0;--l-office:#1C3F94;--l-gm:#B5372A;--l-production:#2B7A57;--l-supplier:#7A6414;--l-finance:#1E6E78;--l-hr:#8C2F5E;
+  --body:"Barlow","Noto Sans Thai",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --head:"Barlow Semi Condensed","Noto Sans Thai","Barlow",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --bg:#11151E;--surface:#1A202C;--ink:#E6EAF1;--muted:#9AA4B9;--line:#2C3444;--chip:#242C3B;
+  --brand:#7F9EE6;--brand-soft:#212B42;--red:#F0675E;--ok:#5DB58C;--wait:#E2A94B;--bad:#EA7A6B;
+  --l-customer:#6EA6E0;--l-office:#7F9EE6;--l-gm:#EA7A6B;--l-production:#5DB58C;--l-supplier:#CDB45A;--l-finance:#5BC0CA;--l-hr:#E07FB0;}}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#11151E;--surface:#1A202C;--ink:#E6EAF1;--muted:#9AA4B9;--line:#2C3444;--chip:#242C3B;
+  --brand:#7F9EE6;--brand-soft:#212B42;--red:#F0675E;--ok:#5DB58C;--wait:#E2A94B;--bad:#EA7A6B;
+  --l-customer:#6EA6E0;--l-office:#7F9EE6;--l-gm:#EA7A6B;--l-production:#5DB58C;--l-supplier:#CDB45A;--l-finance:#5BC0CA;--l-hr:#E07FB0;}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#1C3F94}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0}
+p{text-align:justify;margin:0 0 .6em;hyphens:auto}
+p:last-child{margin-bottom:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.nw{white-space:nowrap}
+[hidden]{display:none!important}
+
+/* box: every piece of content sits in one */
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:#1C3F94;color:#fff;border-bottom:3px solid #D8261C}
+.topin{display:flex;align-items:center;gap:10px;padding:8px 14px;max-width:1400px;margin:0 auto}
+.plate{background:#fff;border-radius:6px;padding:4px 8px;display:flex;align-items:center;flex:none}
+.plate img{height:30px;width:auto;display:block}
+.brandtxt{min-width:0;line-height:1.15}
+.brandtxt b{font-family:var(--head);font-size:16px;display:block;white-space:nowrap}
+.brandtxt span{font-size:12px;opacity:.85;white-space:nowrap;display:block}
+.grow{flex:1}
+.who{font-size:12px;text-align:right;line-height:1.2;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.who b{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.tbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:6px 9px;font-size:13px;white-space:nowrap}
+#langsel{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:5px 4px;font-size:13px}
+#langsel option{color:#18202F}
+
+/* login */
+.login{max-width:1040px;margin:0 auto;padding:18px 14px 28px;display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:start}
+.intro .biglogo{height:56px;width:auto;margin-bottom:12px;background:#fff;border-radius:6px;padding:4px}
+.intro h1{font-size:clamp(26px,4.4vw,38px);font-weight:700;margin-bottom:10px}
+.intro p{color:var(--muted)}
+.field{display:block;margin-bottom:12px;min-width:0}
+.field span{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.field input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:6px;padding:10px 16px;font-weight:600;white-space:nowrap}
+.btn.wide{width:100%}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn.sm{padding:7px 11px;font-size:14px}
+.err{color:var(--bad);font-size:14px;min-height:1.4em;margin-bottom:6px}
+.mini{font-size:15px;margin:16px 0 8px;color:var(--muted);font-weight:600}
+.accts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.acct{text-align:left;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:8px 10px;min-width:0}
+.acct b{display:block;font-size:14px;line-height:1.25}
+.acct span{font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* shell */
+.shell{display:grid;grid-template-columns:230px 1fr;max-width:1400px;margin:0 auto;gap:14px;padding:14px}
+nav.side{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;align-self:start;position:sticky;top:calc(env(safe-area-inset-top,0px) + 66px)}
+nav.side .role{padding:6px 10px 12px;border-left:4px solid var(--c);margin-bottom:8px}
+nav.side .role b{display:block;font-family:var(--head);font-size:17px;line-height:1.2}
+nav.side .role span{font-size:13px;color:var(--muted)}
+nav.side button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:9px 10px;margin-bottom:2px;white-space:nowrap}
+nav.side button.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.cnt{font-style:normal;background:var(--wait);color:#fff;border-radius:10px;font-size:12px;padding:0 7px;line-height:20px}
+main{min-width:0;display:flex;flex-direction:column;gap:12px}
+.headbox h2{font-size:24px;margin-bottom:4px}
+.headbox p{color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.kpi .v{font-family:var(--head);font-size:24px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .l{font-size:13px;color:var(--muted)}
+.section{display:flex;flex-direction:column;gap:8px}
+.section h3{font-size:18px}
+
+/* tables */
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:justify;vertical-align:top}
+th{font-weight:600;color:var(--muted);background:var(--chip);white-space:nowrap;text-align:left}
+tr:last-child td{border-bottom:0}
+td.nw{white-space:nowrap}
+.pill{display:inline-block;border-radius:12px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--chip)}
+.pill.ok{color:var(--ok)}.pill.wait{color:var(--wait)}.pill.bad{color:var(--bad)}
+.dept{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dept::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.bar{height:6px;background:var(--chip);border-radius:3px;width:90px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+.empty{color:var(--muted);text-align:center}
+
+/* tasks */
+.task{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:4px solid var(--c)}
+.task .tt{min-width:0;flex:1 1 240px}
+.task .tt b{font-size:15px;display:block}
+.task .tt div{font-size:13px;color:var(--muted)}
+.task .acts{display:flex;gap:6px;flex-wrap:wrap}
+
+/* swimlane flow */
+.flowwrap{overflow-x:auto;padding:10px}
+.flow{display:grid;grid-template-columns:128px repeat(17,108px);gap:6px;min-width:max-content}
+.lane{grid-column:1;font-family:var(--head);font-weight:600;font-size:14px;display:flex;align-items:center;padding:6px 10px;border-left:4px solid var(--c);background:var(--bg);border-radius:4px;min-height:84px;line-height:1.2}
+.lanebg{grid-column:2 / -1;background:repeating-linear-gradient(90deg,var(--bg) 0 108px,transparent 108px 114px);border-radius:4px;opacity:.6}
+.step{min-height:84px;border:1px solid var(--c);border-top:4px solid var(--c);border-radius:6px;background:var(--surface);padding:5px 7px;text-align:left;position:relative;z-index:1;display:flex;flex-direction:column;gap:1px;overflow:hidden}
+.step .n{color:var(--muted);font-size:11px;line-height:1}
+.step .c{font-family:var(--head);font-weight:700;font-size:15px;color:var(--c);line-height:1.1}
+.step .nm{font-size:12px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
+.q{position:absolute;right:5px;top:4px;background:var(--wait);color:#fff;border-radius:9px;font-size:11px;padding:0 6px;line-height:17px;font-style:normal}
+.step.sel,.vstep.sel{outline:2px solid var(--ink);outline-offset:1px}
+.vflow{display:none}
+.legend{font-size:14px;color:var(--muted)}
+
+/* forms */
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.span2{grid-column:1 / -1}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:10px}
+.tabs button{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.tabs button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+/* footer */
+footer{max-width:1400px;margin:0 auto;padding:0 14px 18px}
+footer .box{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+footer p{color:var(--muted);font-size:13px;flex:1 1 320px}
+.usm{display:flex;align-items:center;gap:8px;flex:none}
+.usm svg{width:34px;height:34px;flex:none}
+.usm div{font-size:12px;line-height:1.25;color:var(--muted)}
+.usm b{display:block;color:var(--ink);font-size:13px;white-space:nowrap}
+
+/* dialog + toast */
+.dlg{position:fixed;inset:0;background:rgba(10,14,22,.55);display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
+.dlg .box{max-width:420px;width:100%}
+.dlg h3{margin-bottom:10px;font-size:19px}
+.dlg p{font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;width:max-content;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+
+@media (max-width:900px){
+  .login{grid-template-columns:1fr}
+  .shell{grid-template-columns:1fr;padding:10px;gap:10px}
+  nav.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 53px);z-index:5;display:flex;gap:4px;overflow-x:auto;padding:6px;border-radius:10px;scrollbar-width:none}
+  nav.side::-webkit-scrollbar{display:none}
+  nav.side .role{display:none}
+  nav.side button{width:auto;flex:none;margin:0}
+  .flowwrap{display:none}
+  .vflow{display:flex;flex-direction:column;gap:6px}
+  .vstep{display:flex;align-items:center;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 12px;position:relative;width:100%}
+  .vn{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+  .vb{display:flex;flex-direction:column;min-width:0;padding-right:28px}
+  .vt{font-size:14px;line-height:1.3}
+  .vt b{font-family:var(--head);color:var(--c)}
+  .vb .dept{font-size:12px;color:var(--muted)}
+  .vstep .q{top:50%;transform:translateY(-50%);right:10px}
+}
+@media (max-width:640px){
+  .brandtxt,.who{display:none}
+  .topin{padding:8px 10px;gap:8px}
+  .plate img{height:26px}
+  .headbox h2{font-size:21px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi .v{font-size:19px}
+  .fgrid{grid-template-columns:1fr}
+  /* tables turn into stacked boxes */
+  .tw{background:none;border:0;overflow:visible}
+  .tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+  .tw thead{display:none}
+  .tw tr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin-bottom:8px}
+  .tw td{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line);text-align:right}
+  .tw tr td:last-child{border-bottom:0}
+  .tw td::before{content:attr(data-l);color:var(--muted);font-size:13px;white-space:nowrap;text-align:left;flex:none}
+  .tw td>span{min-width:0;text-align:right}
+  .tw td.nw{white-space:nowrap}
+  .tw td:not(.nw)>span{text-align:justify;text-align-last:right}
+}
+@media (max-width:380px){.tbtn{padding:6px 7px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <span class="plate"><img src="logo.png" alt="EMT Precision"></span>
+  <div class="brandtxt"><b>EMT ERP</b><span id="appsub"></span></div>
+  <div class="grow"></div>
+  <div class="who" id="who"></div>
+  <select id="langsel"><option value="en">EN</option><option value="ms">BM</option><option value="th">ไทย</option></select>
+  <button class="tbtn" id="installbtn">Install app</button>
+  <button class="tbtn" id="logout" hidden>Sign out</button>
+</div></header>
+<div id="app"></div>
+<footer><div class="box">
+  <div class="usm"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#4B2A7B"/><text x="20" y="25" text-anchor="middle" font-family="Barlow Semi Condensed,Barlow,sans-serif" font-weight="700" font-size="13" fill="#fff">USM</text></svg>
+  <div><span id="devby">Developed by</span><b>Ir. Ts. Dr. Muhammad Hafiz HASSAN</b>Universiti Sains Malaysia</div></div>
+  <p id="foot"></p>
+</div></footer>
+<div class="dlg" id="idlg" hidden><div class="box"><h3 id="ititle"></h3><p id="iios"></p><p id="iand"></p><button class="btn wide" id="iclose"></button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const STR={
+en:{appSub:"Enterprise Resource Planning",loginH:"One document trail, seven ways in",
+lede1:"This ERP follows a single order at EMT Precision, from the customer’s request for quotation to the official receipt. Every document has an owning department, a reference number and a fixed next step. Sign in with your department account to see what is waiting for you.",
+lede2:"The module layout follows open-source ERPs such as Odoo, ERPNext and Dolibarr: sales, purchasing, production, store, finance and HR, plus portals for customers and suppliers.",
+userId:"User ID",password:"Password",signIn:"Sign in",loginErr:"User ID or password does not match. Try a demo account below.",demo:"Demo accounts (tap to fill)",
+signOut:"Sign out",install:"Install app",installTitle:"Install EMT ERP on your phone",installIOS:"iPhone (Safari): tap Share, then Add to Home Screen.",installAnd:"Android (Chrome): open the ⋮ menu, then Install app or Add to Home screen.",close:"Close",
+dash:"Dashboard",flow:"Document flow",jobs:"Orders",jobsSup:"Purchase orders",docs:"Documents",rfq:"New RFQ",hr:"Human resources",myLeave:"My leave",spec:"Document rules",audit:"Audit trail",admin:"Demo settings",
+dashSub:"Documents waiting for your department appear here. Once you act, the document moves to the next department automatically.",
+kTasks:"Actions waiting for you",kActive:"Active orders",kSales:"Sales order value",kAR:"Receivable from customers",kAP:"Payable to suppliers",kWIP:"Work orders in progress",kEmp:"Employees",kLeave:"Leave awaiting approval",kDone:"Completed orders",
+myActions:"My actions",noTasks:"Nothing is waiting for your action right now.",orderStatus:"Order status",reject:"Reject",approveLeave:"Approve leave",leaveOf:"Leave: {n}",days:"days",units:"units",
+id:"ID",item:"Item",qty:"Qty",value:"Value",stage:"Current step",holder:"With",progress:"Progress",completed:"Completed",noOrders:"No orders yet.",
+flowSub:"Documents move in a fixed sequence, and each step belongs to one department. The amber number shows how many orders are waiting at that step. Tap any step to read its rule.",
+flowLegend:"Two branches run inside one order: the purchasing branch (MR to PV) buys carbide stock from the supplier, while the sales branch (QC to OR) ships the tools and collects payment from the customer.",
+owner:"Owner",action:"Action",apNote:"This is an approval point. The General Manager can approve it or send it back to the previous department.",nextGo:"When done, the document goes to {d} for {n}.",lastStep:"This is the final step. The order is closed and archived.",atStage:"Currently at this step:",
+jobsSub:"One row per customer order, with every document generated along its way.",docsSub:"Every document you can access, newest first. Reference numbers follow EMT-CODE-YEAR-NUMBER.",
+all:"All",refNo:"Ref. no.",document:"Document",order:"Order",dept:"Department",by:"By",date:"Date",status:"Status",noDocs:"No documents for this filter.",
+rfqSub:"State the tool and quantity. The office prepares a quotation and the General Manager approves it before it comes back to you.",itemSpec:"Tool / specification",budget:"Target budget (RM)",submitRfq:"Submit RFQ",
+hrSubM:"Staff list and leave applications. HR and the General Manager can approve requests.",hrSubS:"Apply for leave here. Your request goes straight to HR.",
+name:"Name",position:"Position",joined:"Joined",leaveBal:"Leave balance",from:"From",until:"To",reason:"Reason",applyLeave:"Apply for leave",leaveReqs:"Leave requests",noLeave:"No requests.",awaiting:"Awaiting approval",daysCol:"Days",staff:"Staff",
+specSub:"Rules for document movement. A document can only be issued by its owning department, and only after the step before it is complete. Required fields, templates and approval limits can be added here later.",
+code:"Code",issuedBy:"Issued by",sentTo:"Goes to",type:"Type",module:"Module",archive:"Archive",approval:"Approval",docType:"Document",
+mSales:"Sales",mPur:"Purchasing",mStore:"Store",mAP:"Payables",mProd:"Production",mDel:"Delivery",mAR:"Receivables",
+auditSub:"Every sign-in, action, approval and rejection is recorded with time and user.",time:"Time",user:"User",event:"Event",
+adminSub:"Reset the data to run the demo from the start. This removes every order, document and log stored in this browser.",reset:"Reset demo data",resetQ:"Delete all demo data?",
+tDone:"{c} for {id} done. Sent to {d}.",tClosed:"{c} for {id} done. Order closed.",tRej:"{id} returned for revision.",tLeaveOk:"Leave approved.",tLeaveNo:"Leave rejected.",tLeaveSent:"Leave request sent to HR.",tRfq:"RFQ {no} sent to the office.",tReset:"Demo data reloaded.",
+issued:"Issued",approved:"Approved",revise:"Needs revision",pending:"Pending",rejected:"Rejected",
+lgSeed:"Demo data loaded",lgLogin:"Signed in as {r}",lgAdv:"{c} for {id}: {a}",lgRej:"{c} for {id} rejected, returned to {d}",lgLeaveOk:"Leave for {n} approved",lgLeaveNo:"Leave for {n} rejected",lgApply:"Applied for leave",lgRfq:"RFQ submitted for {id}",
+footer:"EMT ERP draft for EMT Precision (M) Sdn. Bhd. It models the document flow between customer, office, production, supplier, finance and HR. Demo data is stored in this browser only.",devBy:"Developed by",lang:"Language"},
+ms:{appSub:"Perancangan Sumber Perusahaan",loginH:"Satu aliran dokumen, tujuh pintu masuk",
+lede1:"ERP ini menjejak satu pesanan di EMT Precision, daripada permintaan sebut harga pelanggan sehingga resit rasmi. Setiap dokumen ada jabatan pemilik, nombor rujukan dan langkah seterusnya yang tetap. Log masuk dengan akaun jabatan anda untuk melihat tugasan yang menunggu.",
+lede2:"Susunan modul mengikut ERP sumber terbuka seperti Odoo, ERPNext dan Dolibarr: jualan, perolehan, pengeluaran, stor, kewangan dan HR, serta portal untuk pelanggan dan pembekal.",
+userId:"ID pengguna",password:"Kata laluan",signIn:"Log masuk",loginErr:"ID atau kata laluan tidak sepadan. Cuba akaun demo di bawah.",demo:"Akaun demo (tekan untuk isi)",
+signOut:"Log keluar",install:"Pasang aplikasi",installTitle:"Pasang EMT ERP pada telefon",installIOS:"iPhone (Safari): tekan Kongsi, kemudian Add to Home Screen.",installAnd:"Android (Chrome): buka menu ⋮, kemudian Install app atau Add to Home screen.",close:"Tutup",
+dash:"Papan utama",flow:"Aliran dokumen",jobs:"Pesanan",jobsSup:"Pesanan belian",docs:"Dokumen",rfq:"RFQ baharu",hr:"Sumber manusia",myLeave:"Cuti saya",spec:"Spesifikasi dokumen",audit:"Jejak audit",admin:"Tetapan demo",
+dashSub:"Dokumen yang menunggu tindakan jabatan anda dipaparkan di sini. Selepas anda bertindak, dokumen bergerak sendiri ke jabatan seterusnya.",
+kTasks:"Tindakan menunggu anda",kActive:"Pesanan aktif",kSales:"Nilai pesanan jualan",kAR:"Belum terima (pelanggan)",kAP:"Belum bayar (pembekal)",kWIP:"Arahan kerja dalam proses",kEmp:"Pekerja",kLeave:"Cuti menunggu kelulusan",kDone:"Pesanan selesai",
+myActions:"Tindakan saya",noTasks:"Tiada dokumen menunggu tindakan anda sekarang.",orderStatus:"Status pesanan",reject:"Tolak",approveLeave:"Luluskan cuti",leaveOf:"Cuti: {n}",days:"hari",units:"unit",
+id:"ID",item:"Item",qty:"Kuantiti",value:"Nilai",stage:"Peringkat semasa",holder:"Di tangan",progress:"Kemajuan",completed:"Selesai",noOrders:"Belum ada pesanan.",
+flowSub:"Dokumen bergerak mengikut turutan tetap dan setiap langkah dimiliki oleh satu jabatan. Nombor kuning menunjukkan bilangan pesanan yang menunggu di langkah itu. Tekan mana-mana langkah untuk membaca peraturannya.",
+flowLegend:"Dua cabang berjalan dalam satu pesanan: cabang perolehan (MR hingga PV) membeli bahan karbida daripada pembekal, manakala cabang jualan (QC hingga OR) menghantar alat dan mengutip bayaran pelanggan.",
+owner:"Pemilik",action:"Tindakan",apNote:"Ini titik kelulusan. Pengurus Besar boleh meluluskan atau menolak semula kepada jabatan sebelumnya.",nextGo:"Selepas selesai, dokumen dihantar kepada {d} untuk {n}.",lastStep:"Ini langkah terakhir. Pesanan ditutup dan diarkibkan.",atStage:"Sedang di langkah ini:",
+jobsSub:"Satu baris untuk setiap pesanan pelanggan beserta semua dokumen yang dijana sepanjang perjalanannya.",docsSub:"Semua dokumen yang boleh anda akses, terbaru di atas. Nombor rujukan mengikut format EMT-KOD-TAHUN-NOMBOR.",
+all:"Semua",refNo:"No. rujukan",document:"Dokumen",order:"Pesanan",dept:"Jabatan",by:"Oleh",date:"Tarikh",status:"Status",noDocs:"Tiada dokumen untuk penapis ini.",
+rfqSub:"Nyatakan alat dan kuantiti. Pejabat akan menyediakan sebut harga dan Pengurus Besar meluluskannya sebelum dihantar semula kepada anda.",itemSpec:"Alat / spesifikasi",budget:"Bajet sasaran (RM)",submitRfq:"Hantar RFQ",
+hrSubM:"Senarai pekerja dan permohonan cuti. HR dan Pengurus Besar boleh meluluskan permohonan.",hrSubS:"Mohon cuti di sini. Permohonan dihantar terus kepada HR.",
+name:"Nama",position:"Jawatan",joined:"Tarikh lapor",leaveBal:"Baki cuti",from:"Dari",until:"Hingga",reason:"Sebab",applyLeave:"Mohon cuti",leaveReqs:"Permohonan cuti",noLeave:"Tiada permohonan.",awaiting:"Menunggu kelulusan",daysCol:"Hari",staff:"Pekerja",
+specSub:"Peraturan pergerakan dokumen. Dokumen hanya boleh dikeluarkan oleh jabatan pemiliknya, dan hanya selepas langkah sebelumnya selesai. Medan wajib, templat dan had kelulusan boleh ditambah di sini kemudian.",
+code:"Kod",issuedBy:"Dikeluarkan oleh",sentTo:"Dihantar kepada",type:"Jenis",module:"Modul",archive:"Arkib",approval:"Kelulusan",docType:"Dokumen",
+mSales:"Jualan",mPur:"Perolehan",mStore:"Stor",mAP:"Akaun belum bayar",mProd:"Pengeluaran",mDel:"Penghantaran",mAR:"Akaun belum terima",
+auditSub:"Setiap log masuk, tindakan, kelulusan dan penolakan direkodkan dengan masa dan nama pengguna.",time:"Masa",user:"Pengguna",event:"Peristiwa",
+adminSub:"Set semula data untuk memulakan demo dari awal. Tindakan ini memadam semua pesanan, dokumen dan log dalam pelayar ini.",reset:"Set semula data demo",resetQ:"Padam semua data demo?",
+tDone:"{c} untuk {id} selesai. Dihantar kepada {d}.",tClosed:"{c} untuk {id} selesai. Pesanan ditutup.",tRej:"{id} dikembalikan untuk pindaan.",tLeaveOk:"Cuti diluluskan.",tLeaveNo:"Cuti ditolak.",tLeaveSent:"Permohonan cuti dihantar kepada HR.",tRfq:"RFQ {no} dihantar kepada Pejabat.",tReset:"Data demo dimuatkan semula.",
+issued:"Dikeluarkan",approved:"Lulus",revise:"Perlu pinda",pending:"Menunggu",rejected:"Ditolak",
+lgSeed:"Data demo dimuatkan",lgLogin:"Log masuk sebagai {r}",lgAdv:"{c} untuk {id}: {a}",lgRej:"{c} untuk {id} ditolak, dikembalikan kepada {d}",lgLeaveOk:"Cuti {n} diluluskan",lgLeaveNo:"Cuti {n} ditolak",lgApply:"Memohon cuti",lgRfq:"RFQ dihantar untuk {id}",
+footer:"Draf EMT ERP untuk EMT Precision (M) Sdn. Bhd. Memodelkan aliran dokumen antara pelanggan, pejabat, pengeluaran, pembekal, kewangan dan HR. Data demo disimpan dalam pelayar ini sahaja.",devBy:"Dibangunkan oleh",lang:"Bahasa"},
+th:{appSub:"ระบบวางแผนทรัพยากรองค์กร",loginH:"เส้นทางเอกสารเดียว เข้าใช้ได้เจ็ดช่องทาง",
+lede1:"ระบบ ERP นี้ติดตามคำสั่งซื้อหนึ่งรายการของ EMT Precision ตั้งแต่ลูกค้าขอใบเสนอราคาจนถึงการออกใบเสร็จรับเงิน เอกสารทุกฉบับมีแผนกที่รับผิดชอบ เลขที่อ้างอิง และขั้นตอนถัดไปที่กำหนดไว้ เข้าสู่ระบบด้วยบัญชีของแผนกเพื่อดูงานที่รอคุณอยู่",
+lede2:"โครงสร้างโมดูลอ้างอิงจาก ERP โอเพนซอร์ส เช่น Odoo, ERPNext และ Dolibarr ได้แก่ การขาย การจัดซื้อ การผลิต คลังสินค้า การเงิน และฝ่ายบุคคล พร้อมพอร์ทัลสำหรับลูกค้าและซัพพลายเออร์",
+userId:"ชื่อผู้ใช้",password:"รหัสผ่าน",signIn:"เข้าสู่ระบบ",loginErr:"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง ลองใช้บัญชีทดลองด้านล่าง",demo:"บัญชีทดลอง (แตะเพื่อกรอก)",
+signOut:"ออกจากระบบ",install:"ติดตั้งแอป",installTitle:"ติดตั้ง EMT ERP บนโทรศัพท์",installIOS:"iPhone (Safari): แตะปุ่มแชร์ แล้วเลือก เพิ่มไปยังหน้าจอโฮม",installAnd:"Android (Chrome): เปิดเมนู ⋮ แล้วเลือก ติดตั้งแอป หรือ เพิ่มลงในหน้าจอหลัก",close:"ปิด",
+dash:"แดชบอร์ด",flow:"ลำดับเอกสาร",jobs:"คำสั่งซื้อ",jobsSup:"ใบสั่งซื้อ",docs:"เอกสาร",rfq:"RFQ ใหม่",hr:"ทรัพยากรบุคคล",myLeave:"การลาของฉัน",spec:"กฎเอกสาร",audit:"บันทึกการตรวจสอบ",admin:"ตั้งค่าเดโม",
+dashSub:"เอกสารที่รอแผนกของคุณดำเนินการจะแสดงที่นี่ เมื่อดำเนินการแล้ว เอกสารจะถูกส่งต่อไปยังแผนกถัดไปโดยอัตโนมัติ",
+kTasks:"งานที่รอคุณ",kActive:"คำสั่งซื้อที่ดำเนินอยู่",kSales:"มูลค่าใบสั่งขาย",kAR:"ลูกหนี้ (ลูกค้า)",kAP:"เจ้าหนี้ (ซัพพลายเออร์)",kWIP:"ใบสั่งงานระหว่างผลิต",kEmp:"พนักงาน",kLeave:"ใบลารออนุมัติ",kDone:"คำสั่งซื้อที่เสร็จสิ้น",
+myActions:"งานของฉัน",noTasks:"ขณะนี้ไม่มีเอกสารรอการดำเนินการของคุณ",orderStatus:"สถานะคำสั่งซื้อ",reject:"ปฏิเสธ",approveLeave:"อนุมัติการลา",leaveOf:"ลา: {n}",days:"วัน",units:"ชิ้น",
+id:"รหัส",item:"รายการ",qty:"จำนวน",value:"มูลค่า",stage:"ขั้นตอนปัจจุบัน",holder:"อยู่ที่",progress:"ความคืบหน้า",completed:"เสร็จสิ้น",noOrders:"ยังไม่มีคำสั่งซื้อ",
+flowSub:"เอกสารเคลื่อนตามลำดับที่กำหนด และแต่ละขั้นตอนเป็นความรับผิดชอบของแผนกเดียว ตัวเลขสีส้มคือจำนวนคำสั่งซื้อที่รออยู่ในขั้นตอนนั้น แตะขั้นตอนใดก็ได้เพื่ออ่านกฎ",
+flowLegend:"คำสั่งซื้อหนึ่งรายการมีสองสาย: สายจัดซื้อ (MR ถึง PV) ซื้อวัตถุดิบคาร์ไบด์จากซัพพลายเออร์ ส่วนสายขาย (QC ถึง OR) ส่งเครื่องมือให้ลูกค้าและเก็บเงิน",
+owner:"ผู้รับผิดชอบ",action:"การดำเนินการ",apNote:"นี่คือจุดอนุมัติ ผู้จัดการทั่วไปสามารถอนุมัติหรือส่งกลับไปยังแผนกก่อนหน้าได้",nextGo:"เมื่อเสร็จแล้ว เอกสารจะส่งต่อไปยัง {d} เพื่อ{n}",lastStep:"นี่คือขั้นตอนสุดท้าย คำสั่งซื้อจะถูกปิดและจัดเก็บ",atStage:"อยู่ที่ขั้นตอนนี้:",
+jobsSub:"หนึ่งแถวต่อหนึ่งคำสั่งซื้อของลูกค้า พร้อมเอกสารทั้งหมดที่สร้างขึ้นระหว่างทาง",docsSub:"เอกสารทั้งหมดที่คุณเข้าถึงได้ เรียงจากล่าสุด เลขที่อ้างอิงใช้รูปแบบ EMT-รหัส-ปี-ลำดับ",
+all:"ทั้งหมด",refNo:"เลขที่อ้างอิง",document:"เอกสาร",order:"คำสั่งซื้อ",dept:"แผนก",by:"โดย",date:"วันที่",status:"สถานะ",noDocs:"ไม่มีเอกสารสำหรับตัวกรองนี้",
+rfqSub:"ระบุเครื่องมือและจำนวน สำนักงานจะจัดทำใบเสนอราคา และผู้จัดการทั่วไปจะอนุมัติก่อนส่งกลับมาให้คุณ",itemSpec:"เครื่องมือ / ข้อกำหนด",budget:"งบประมาณ (RM)",submitRfq:"ส่ง RFQ",
+hrSubM:"รายชื่อพนักงานและใบลา ฝ่ายบุคคลและผู้จัดการทั่วไปสามารถอนุมัติได้",hrSubS:"ยื่นใบลาที่นี่ คำขอจะส่งตรงไปยังฝ่ายบุคคล",
+name:"ชื่อ",position:"ตำแหน่ง",joined:"วันที่เริ่มงาน",leaveBal:"วันลาคงเหลือ",from:"จาก",until:"ถึง",reason:"เหตุผล",applyLeave:"ยื่นใบลา",leaveReqs:"คำขอลา",noLeave:"ไม่มีคำขอ",awaiting:"รออนุมัติ",daysCol:"วัน",staff:"พนักงาน",
+specSub:"กฎการเคลื่อนเอกสาร เอกสารออกได้เฉพาะแผนกที่รับผิดชอบ และต้องหลังจากขั้นตอนก่อนหน้าเสร็จแล้วเท่านั้น สามารถเพิ่มช่องข้อมูลบังคับ แม่แบบ และวงเงินอนุมัติได้ภายหลัง",
+code:"รหัส",issuedBy:"ออกโดย",sentTo:"ส่งไปยัง",type:"ประเภท",module:"โมดูล",archive:"จัดเก็บ",approval:"อนุมัติ",docType:"เอกสาร",
+mSales:"การขาย",mPur:"การจัดซื้อ",mStore:"คลังสินค้า",mAP:"เจ้าหนี้",mProd:"การผลิต",mDel:"การจัดส่ง",mAR:"ลูกหนี้",
+auditSub:"ทุกการเข้าสู่ระบบ การดำเนินการ การอนุมัติ และการปฏิเสธ จะถูกบันทึกพร้อมเวลาและชื่อผู้ใช้",time:"เวลา",user:"ผู้ใช้",event:"เหตุการณ์",
+adminSub:"รีเซ็ตข้อมูลเพื่อเริ่มเดโมใหม่ การดำเนินการนี้จะลบคำสั่งซื้อ เอกสาร และบันทึกทั้งหมดในเบราว์เซอร์นี้",reset:"รีเซ็ตข้อมูลเดโม",resetQ:"ลบข้อมูลเดโมทั้งหมดหรือไม่",
+tDone:"{c} ของ {id} เสร็จแล้ว ส่งต่อไปยัง {d}",tClosed:"{c} ของ {id} เสร็จแล้ว ปิดคำสั่งซื้อ",tRej:"{id} ถูกส่งกลับเพื่อแก้ไข",tLeaveOk:"อนุมัติการลาแล้ว",tLeaveNo:"ปฏิเสธการลาแล้ว",tLeaveSent:"ส่งคำขอลาไปยังฝ่ายบุคคลแล้ว",tRfq:"ส่ง RFQ {no} ไปยังสำนักงานแล้ว",tReset:"โหลดข้อมูลเดโมใหม่แล้ว",
+issued:"ออกแล้ว",approved:"อนุมัติ",revise:"ต้องแก้ไข",pending:"รอดำเนินการ",rejected:"ปฏิเสธ",
+lgSeed:"โหลดข้อมูลเดโม",lgLogin:"เข้าสู่ระบบในฐานะ {r}",lgAdv:"{c} ของ {id}: {a}",lgRej:"{c} ของ {id} ถูกปฏิเสธ ส่งกลับไปยัง {d}",lgLeaveOk:"อนุมัติการลาของ {n}",lgLeaveNo:"ปฏิเสธการลาของ {n}",lgApply:"ยื่นใบลา",lgRfq:"ส่ง RFQ สำหรับ {id}",
+footer:"ร่างระบบ EMT ERP สำหรับ EMT Precision (M) Sdn. Bhd. จำลองการเดินเอกสารระหว่างลูกค้า สำนักงาน ฝ่ายผลิต ซัพพลายเออร์ การเงิน และฝ่ายบุคคล ข้อมูลเดโมเก็บไว้ในเบราว์เซอร์นี้เท่านั้น",devBy:"พัฒนาโดย",lang:"ภาษา"}
+};
+const ROLE_L={gm:["General Manager","Pengurus Besar","ผู้จัดการทั่วไป"],finance:["Finance","Kewangan","ฝ่ายการเงิน"],hr:["Human Resources","Sumber Manusia","ฝ่ายทรัพยากรบุคคล"],office:["Office (Sales & Purchasing)","Pejabat (Jualan & Perolehan)","สำนักงาน (ขายและจัดซื้อ)"],production:["Production & Store","Pengeluaran & Stor","ฝ่ายผลิตและคลังสินค้า"],customer:["Customer Portal","Portal Pelanggan","พอร์ทัลลูกค้า"],supplier:["Supplier Portal","Portal Pembekal","พอร์ทัลซัพพลายเออร์"]};
+const LANE_L={customer:["Customer","Pelanggan","ลูกค้า"],office:["Office","Pejabat","สำนักงาน"],gm:["General Manager","Pengurus Besar","ผู้จัดการทั่วไป"],production:["Production","Pengeluaran","ฝ่ายผลิต"],supplier:["Supplier","Pembekal","ซัพพลายเออร์"],finance:["Finance","Kewangan","ฝ่ายการเงิน"],hr:["HR","HR","ฝ่ายบุคคล"],mgmt:["Management","Pengurusan","ฝ่ายบริหาร"]};
+const STAGES=[
+{c:"RFQ",r:"customer",n:["Request for quotation","Permintaan sebut harga","ใบขอใบเสนอราคา"],a:["Submit RFQ","Hantar RFQ","ส่ง RFQ"]},
+{c:"QT",r:"office",n:["Quotation","Sebut harga","ใบเสนอราคา"],a:["Prepare quotation","Sediakan sebut harga","จัดทำใบเสนอราคา"]},
+{c:"QTA",r:"gm",ap:1,n:["Quotation approval","Kelulusan sebut harga","อนุมัติใบเสนอราคา"],a:["Approve quotation","Luluskan sebut harga","อนุมัติใบเสนอราคา"]},
+{c:"SO",r:"customer",n:["Sales order","Pesanan jualan","ใบสั่งขาย"],a:["Accept quotation","Terima sebut harga","ยอมรับใบเสนอราคา"]},
+{c:"WO",r:"production",n:["Work order & BOM","Arahan kerja & BOM","ใบสั่งงานและ BOM"],a:["Release work order","Keluarkan arahan kerja","ออกใบสั่งงาน"]},
+{c:"MR",r:"production",n:["Material request","Permintaan bahan","ใบขอเบิกวัตถุดิบ"],a:["Request carbide stock","Mohon bahan karbida","ขอวัตถุดิบคาร์ไบด์"]},
+{c:"PO",r:"office",n:["Purchase order","Pesanan belian","ใบสั่งซื้อ"],a:["Issue PO","Keluarkan PO","ออกใบสั่งซื้อ"]},
+{c:"POA",r:"gm",ap:1,n:["PO approval","Kelulusan PO","อนุมัติใบสั่งซื้อ"],a:["Approve PO","Luluskan PO","อนุมัติใบสั่งซื้อ"]},
+{c:"DN",r:"supplier",n:["Supplier delivery note","Nota hantaran pembekal","ใบส่งของซัพพลายเออร์"],a:["Confirm & ship goods","Sahkan & hantar barang","ยืนยันและจัดส่งสินค้า"]},
+{c:"GRN",r:"production",n:["Goods received note","Nota terimaan barang","ใบรับสินค้า"],a:["Receive & inspect goods","Terima & semak barang","รับและตรวจสอบสินค้า"]},
+{c:"SINV",r:"supplier",n:["Supplier invoice","Invois pembekal","ใบแจ้งหนี้ซัพพลายเออร์"],a:["Send invoice","Hantar invois","ส่งใบแจ้งหนี้"]},
+{c:"PV",r:"finance",n:["Payment voucher","Baucar bayaran","ใบสำคัญจ่าย"],a:["Pay supplier","Bayar pembekal","ชำระเงินซัพพลายเออร์"]},
+{c:"QC",r:"production",n:["Completion & QC report","Laporan siap & QC","รายงานผลิตเสร็จและ QC"],a:["Confirm finished tools","Sahkan alat siap","ยืนยันเครื่องมือที่ผลิตเสร็จ"]},
+{c:"DO",r:"office",n:["Delivery order","Pesanan hantaran","ใบส่งสินค้า"],a:["Deliver to customer","Hantar kepada pelanggan","ส่งสินค้าให้ลูกค้า"]},
+{c:"INV",r:"finance",n:["Customer invoice","Invois pelanggan","ใบแจ้งหนี้ลูกค้า"],a:["Issue invoice","Keluarkan invois","ออกใบแจ้งหนี้"]},
+{c:"PAY",r:"customer",n:["Payment advice","Notis bayaran","แจ้งการชำระเงิน"],a:["Notify payment","Maklumkan bayaran","แจ้งชำระเงิน"]},
+{c:"OR",r:"finance",n:["Official receipt","Resit rasmi","ใบเสร็จรับเงิน"],a:["Issue receipt & close","Keluarkan resit & tutup","ออกใบเสร็จและปิดงาน"]}
+];
+
+const LI={en:0,ms:1,th:2};
+let LANG="en";try{LANG=localStorage.getItem("emt-erp-lang")||"en"}catch(e){}
+const t=(k,p)=>{let s=(STR[LANG]&&STR[LANG][k])||STR.en[k]||k;if(p)for(const x in p)s=s.split("{"+x+"}").join(p[x]);return s};
+const L=a=>a[LI[LANG]];
+const ROLES={gm:{person:"Ahmad Fadzil",pw:"gm123"},finance:{person:"Salmah Yusof",pw:"fin123"},hr:{person:"Aina Rahim",pw:"hr123"},office:{person:"Faizal Omar",pw:"off123"},production:{person:"Kumar Raj",pw:"pro123"},customer:{person:"Skyline Aero Composites Sdn Bhd",pw:"cus123"},supplier:{person:"Northern Carbide Rod Supply Sdn Bhd",pw:"sup123"}};
+const RL=r=>L(ROLE_L[r]),LN=r=>L(LANE_L[r]);
+const INTERNAL=["gm","finance","hr","office","production"];
+const LANES=["customer","office","gm","production","supplier","finance"];
+const DONE=STAGES.length,KEY="emt-erp-v1";
+let S,me=null,view="dash",selStep=null,docFilter="all",deferredPrompt=null;
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+const rm=v=>"RM "+Number(v).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);
+const col=r=>`var(--l-${r})`;
+const SN=i=>L(STAGES[i].n),SA=i=>L(STAGES[i].a),SI=c=>STAGES.findIndex(s=>s.c===c);
+
+function seed(){
+  S={seq:{},jobs:[],log:[],emps:[
+    {id:"E01",name:"Ahmad Fadzil",dept:"mgmt",pos:["General Manager","Pengurus Besar","ผู้จัดการทั่วไป"],join:"2015-03-01",leave:20},
+    {id:"E02",name:"Salmah Yusof",dept:"finance",pos:["Accounts Executive","Eksekutif Akaun","เจ้าหน้าที่บัญชี"],join:"2018-07-16",leave:16},
+    {id:"E03",name:"Aina Rahim",dept:"hr",pos:["HR Executive","Eksekutif HR","เจ้าหน้าที่ฝ่ายบุคคล"],join:"2021-01-04",leave:14},
+    {id:"E04",name:"Faizal Omar",dept:"office",pos:["Sales & Purchasing Executive","Eksekutif Jualan & Perolehan","เจ้าหน้าที่ขายและจัดซื้อ"],join:"2019-09-02",leave:16},
+    {id:"E05",name:"Kumar Raj",dept:"production",pos:["Production Supervisor","Penyelia Pengeluaran","หัวหน้างานฝ่ายผลิต"],join:"2017-05-08",leave:18},
+    {id:"E06",name:"Lim Wei Jie",dept:"production",pos:["CNC Tool Grinding Technician","Juruteknik Pengisar Alat CNC","ช่างเจียรเครื่องมือ CNC"],join:"2022-11-14",leave:12},
+    {id:"E07",name:"Nurul Izzah",dept:"production",pos:["Brazing Technician","Juruteknik Pematerian","ช่างเชื่อมประสาน"],join:"2023-04-03",leave:12}
+  ],leaves:[{id:"L1",role:"production",name:"Lim Wei Jie",from:"2026-12-08",to:"2026-12-10",days:3,reason:"Family matter",status:"pending"}]};
+  mkJob("Brazed-head carbide burnishing drill Ø6.35 mm (CFRP)",500,42500,1);
+  mkJob("PCD drill-reamer Ø4.83 mm",120,31200,6);
+  mkJob("Carbide drill regrind & recoat, Ø3.2–Ø8.0 mm",300,9600,14);
+  S.log=[{t:stamp(),by:"System",k:"lgSeed"}];
+}
+function stamp(){return new Date().toLocaleString("en-GB")}
+function nextNo(c){S.seq[c]=(S.seq[c]||0)+1;return `EMT-${c}-2026-${String(S.seq[c]).padStart(4,"0")}`}
+function mkJob(item,qty,value,upto){
+  const j={id:"J"+String(S.jobs.length+1).padStart(3,"0"),item,qty,value,customer:ROLES.customer.person,stage:0,docs:[],created:today()};
+  S.jobs.push(j);while(j.stage<upto)advance(j,"System",true);return j;
+}
+function docValue(j,c){return ["MR","PO","POA","DN","GRN","SINV","PV"].includes(c)?Math.round(j.value*0.38):j.value}
+function advance(j,by,silent){
+  const s=STAGES[j.stage];
+  j.docs.push({no:s.ap?`EMT-${s.c}-${j.id}`:nextNo(s.c),code:s.c,role:s.r,by,date:today(),value:docValue(j,s.c),status:s.ap?"approved":"issued"});
+  if(!silent)addLog(by,"lgAdv",{c:s.c,id:j.id,si:j.stage});
+  j.stage++;
+}
+function reject(j,by){
+  const s=STAGES[j.stage];const prev=j.docs[j.docs.length-1];if(prev)prev.status="revise";j.stage--;
+  addLog(by,"lgRej",{c:s.c,id:j.id,dr:STAGES[j.stage].r});
+}
+function addLog(by,k,p){S.log.unshift({t:stamp(),by,k,p:p||{}});if(S.log.length>200)S.log.length=200}
+function logText(l){const p={...l.p};if(p.si!==undefined)p.a=SA(p.si);if(p.dr)p.d=LN(p.dr);if(p.rr)p.r=RL(p.rr);return t(l.k,p)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);return}}catch(e){}seed();save()}
+
+function visibleJobs(){if(me==="customer")return S.jobs.filter(j=>j.customer===ROLES.customer.person);if(me==="supplier")return S.jobs.filter(j=>j.stage>7);return S.jobs}
+const SUP_DOCS=["PO","POA","DN","GRN","SINV","PV"],CUS_HIDE=["MR","PO","POA","DN","GRN","SINV","PV","WO"];
+function visibleDocs(){const o=[];visibleJobs().forEach(j=>j.docs.forEach(d=>{if(me==="supplier"&&!SUP_DOCS.includes(d.code))return;if(me==="customer"&&CUS_HIDE.includes(d.code))return;o.push({...d,job:j.id})}));return o.reverse()}
+function myTasks(){return visibleJobs().filter(j=>j.stage<DONE&&STAGES[j.stage].r===me)}
+function pendingLeave(){return(me==="hr"||me==="gm")?S.leaves.filter(l=>l.status==="pending"):[]}
+function toast(m){const e=document.getElementById("toast");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2400)}
+
+/* responsive table: rows = arrays of [html, nowrap?] */
+function tbl(h,rows,empty){
+  if(!rows.length)return `<div class="box empty">${empty}</div>`;
+  return `<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${esc(h[i])}"${c[1]?' class="nw"':""}><span>${c[0]}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+/* chrome */
+function chrome(){
+  document.documentElement.lang=LANG==="ms"?"ms":LANG;
+  document.getElementById("appsub").textContent=t("appSub");
+  const ls=document.getElementById("langsel");ls.value=LANG;ls.setAttribute("aria-label",t("lang"));
+  const ib=document.getElementById("installbtn");ib.textContent=t("install");
+  ib.hidden=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  const lo=document.getElementById("logout");lo.hidden=!me;lo.textContent=t("signOut");
+  document.getElementById("who").innerHTML=me?`<b>${esc(me==="customer"||me==="supplier"?RL(me):ROLES[me].person)}</b><span>${esc(me==="customer"||me==="supplier"?ROLES[me].person:RL(me))}</span>`:"";
+  document.getElementById("foot").textContent=t("footer");
+  document.getElementById("devby").textContent=t("devBy");
+  document.getElementById("ititle").textContent=t("installTitle");
+  document.getElementById("iios").textContent=t("installIOS");
+  document.getElementById("iand").textContent=t("installAnd");
+  document.getElementById("iclose").textContent=t("close");
+}
+function render(){chrome();if(!me)return renderLogin();renderShell()}
+
+function renderLogin(){
+  const tiles=Object.keys(ROLES).map(k=>`<button class="acct" style="--c:${col(k==="hr"?"hr":k)}" data-q="${k}"><b>${esc(RL(k))}</b><span>${k} / ${ROLES[k].pw}</span></button>`).join("");
+  document.getElementById("app").innerHTML=`<div class="login">
+   <section class="box intro"><img class="biglogo" src="logo.png" alt="EMT Precision"><h1>${t("loginH")}</h1><p>${t("lede1")}</p><p>${t("lede2")}</p></section>
+   <section class="box"><form id="lf">
+     <label class="field"><span>${t("userId")}</span><input id="lu" autocomplete="username" autocapitalize="off" required></label>
+     <label class="field"><span>${t("password")}</span><input id="lp" type="password" autocomplete="current-password" required></label>
+     <div class="err" id="le"></div><button class="btn wide" type="submit">${t("signIn")}</button></form>
+     <h3 class="mini">${t("demo")}</h3><div class="accts">${tiles}</div></section></div>`;
+  document.getElementById("lf").onsubmit=e=>{e.preventDefault();const u=document.getElementById("lu").value.trim().toLowerCase(),p=document.getElementById("lp").value;
+    if(ROLES[u]&&ROLES[u].pw===p){me=u;view="dash";addLog(ROLES[u].person,"lgLogin",{rr:u});save();render()}else document.getElementById("le").textContent=t("loginErr")};
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{document.getElementById("lu").value=b.dataset.q;document.getElementById("lp").value=ROLES[b.dataset.q].pw});
+}
+function menu(){
+  const m=[["dash","dash"],["flow","flow"],["jobs",me==="supplier"?"jobsSup":"jobs"],["docs","docs"]];
+  if(me==="customer")m.push(["rfq","rfq"]);
+  if(INTERNAL.includes(me))m.push(["hr",me==="hr"||me==="gm"?"hr":"myLeave"],["spec","spec"]);
+  if(me==="gm"||me==="finance")m.push(["audit","audit"]);
+  if(me==="gm")m.push(["admin","admin"]);
+  return m;
+}
+function renderShell(){
+  const tc=myTasks().length+pendingLeave().length;
+  const nav=menu().map(([k,l])=>`<button data-v="${k}" class="${view===k?"on":""}"><span>${t(l)}</span>${k==="dash"&&tc?`<i class="cnt">${tc}</i>`:""}</button>`).join("");
+  document.getElementById("app").innerHTML=`<div class="shell"><nav class="side"><div class="role" style="--c:${col(me)}"><b>${esc(RL(me))}</b><span>${esc(ROLES[me].person)}</span></div>${nav}</nav><main id="main"></main></div>`;
+  document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;selStep=null;render();window.scrollTo(0,0)});
+  const on=document.querySelector("nav.side button.on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
+  ({dash:vDash,flow:vFlow,jobs:vJobs,docs:vDocs,rfq:vRfq,hr:vHr,spec:vSpec,audit:vAudit,admin:vAdmin}[view]||vDash)();
+}
+const M=()=>document.getElementById("main");
+const head=(h,s)=>`<div class="box headbox"><h2>${h}</h2><p>${s}</p></div>`;
+
+function kpis(){
+  const jobs=visibleJobs(),k=[[myTasks().length+pendingLeave().length,"kTasks"],[jobs.filter(j=>j.stage<DONE).length,"kActive"]];
+  if(me==="gm"||me==="finance"){
+    k.push([rm(S.jobs.reduce((a,j)=>a+(j.stage>3?j.value:0),0)),"kSales"],[rm(S.jobs.filter(j=>j.stage>14&&j.stage<DONE).reduce((a,j)=>a+j.value,0)),"kAR"],[rm(S.jobs.filter(j=>j.stage===11).reduce((a,j)=>a+docValue(j,"PV"),0)),"kAP"]);
+  }
+  if(me==="production")k.push([S.jobs.filter(j=>j.stage>4&&j.stage<=12).length,"kWIP"]);
+  if(me==="hr")k.push([S.emps.length,"kEmp"],[S.leaves.filter(l=>l.status==="pending").length,"kLeave"]);
+  if(me==="customer")k.push([jobs.filter(j=>j.stage>=DONE).length,"kDone"]);
+  return `<div class="kpis">${k.map(([v,l])=>`<div class="box kpi"><div class="v">${v}</div><div class="l">${t(l)}</div></div>`).join("")}</div>`;
+}
+function taskList(){
+  const tk=myTasks(),lv=pendingLeave();
+  if(!tk.length&&!lv.length)return `<div class="box empty">${t("noTasks")}</div>`;
+  return tk.map(j=>{const i=j.stage,s=STAGES[i];return `<div class="box task" style="--c:${col(s.r)}"><div class="tt"><b>${j.id} · ${s.c}: ${esc(SN(i))}</b><div>${esc(j.item)}</div><div class="nw">${j.qty} ${t("units")}, ${rm(docValue(j,s.c))}</div></div>
+   <div class="acts"><button class="btn sm ok" data-go="${j.id}">${esc(SA(i))}</button>${s.ap?`<button class="btn sm bad" data-rj="${j.id}">${t("reject")}</button>`:""}</div></div>`}).join("")
+  +lv.map(l=>`<div class="box task" style="--c:${col("hr")}"><div class="tt"><b>${esc(t("leaveOf",{n:l.name}))}</b><div class="nw">${l.from} → ${l.to} (${l.days} ${t("days")})</div><div>${esc(l.reason)}</div></div>
+   <div class="acts"><button class="btn sm ok" data-la="${l.id}">${t("approveLeave")}</button><button class="btn sm bad" data-lr="${l.id}">${t("reject")}</button></div></div>`).join("");
+}
+function bindTasks(){
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const j=S.jobs.find(x=>x.id===b.dataset.go),c=STAGES[j.stage].c;advance(j,ROLES[me].person);save();
+    toast(j.stage<DONE?t("tDone",{c,id:j.id,d:LN(STAGES[j.stage].r)}):t("tClosed",{c,id:j.id}));render()});
+  document.querySelectorAll("[data-rj]").forEach(b=>b.onclick=()=>{const j=S.jobs.find(x=>x.id===b.dataset.rj);reject(j,ROLES[me].person);save();toast(t("tRej",{id:j.id}));render()});
+  document.querySelectorAll("[data-la],[data-lr]").forEach(b=>b.onclick=()=>{const ok=!!b.dataset.la,l=S.leaves.find(x=>x.id===(b.dataset.la||b.dataset.lr));l.status=ok?"approved":"rejected";addLog(ROLES[me].person,ok?"lgLeaveOk":"lgLeaveNo",{n:l.name});save();toast(t(ok?"tLeaveOk":"tLeaveNo"));render()});
+}
+function jobRows(jobs){return jobs.map(j=>{const done=j.stage>=DONE,s=STAGES[j.stage];return [
+  [`<b>${j.id}</b>`,1],[esc(j.item)],[`${j.qty}`,1],[rm(j.value),1],
+  [done?`<span class="pill ok">${t("completed")}</span>`:`<span class="pill wait">${s.c}</span> ${esc(SN(j.stage))}`],
+  [done?"–":`<span class="dept" style="--c:${col(s.r)}">${LN(s.r)}</span>`,1],
+  [`<div class="bar"><i style="width:${Math.round(j.stage/DONE*100)}%"></i></div>`]]})}
+const jobHead=()=>[t("id"),t("item"),t("qty"),t("value"),t("stage"),t("holder"),t("progress")];
+function vDash(){
+  M().innerHTML=head(t("dash"),t("dashSub"))+kpis()+`<div class="section"><h3>${t("myActions")}</h3>${taskList()}</div><div class="section"><h3>${t("orderStatus")}</h3>${tbl(jobHead(),jobRows(visibleJobs().slice(-5).reverse()),t("noOrders"))}</div>`;
+  bindTasks();
+}
+function vFlow(){
+  const cnt=STAGES.map((_,i)=>visibleJobs().filter(j=>j.stage===i).length);
+  let g="";
+  LANES.forEach((ln,r)=>{g+=`<div class="lane" style="--c:${col(ln)};grid-row:${r+1}">${LN(ln)}</div><div class="lanebg" style="grid-row:${r+1}"></div>`});
+  STAGES.forEach((s,i)=>{g+=`<button class="step ${selStep===i?"sel":""}" data-st="${i}" style="--c:${col(s.r)};grid-row:${LANES.indexOf(s.r)+1};grid-column:${i+2}"><span class="n">${i+1}</span><span class="c">${s.c}</span><span class="nm">${esc(SN(i))}</span>${cnt[i]?`<span class="q">${cnt[i]}</span>`:""}</button>`});
+  const vlist=STAGES.map((s,i)=>`<button class="vstep ${selStep===i?"sel":""}" data-st="${i}" style="--c:${col(s.r)}"><span class="vn">${i+1}</span><span class="vb"><span class="vt"><b>${s.c}</b> ${esc(SN(i))}</span><span class="dept" style="--c:${col(s.r)}">${LN(s.r)}</span></span>${cnt[i]?`<span class="q">${cnt[i]}</span>`:""}</button>`).join("");
+  let info="";
+  if(selStep!==null){const i=selStep,s=STAGES[i],nx=STAGES[i+1],here=visibleJobs().filter(j=>j.stage===i);
+    info=`<div class="box stepinfo" id="stepinfo"><h3>${i+1}. ${s.c}: ${esc(SN(i))}</h3><p>${t("owner")}: <b>${LN(s.r)}</b>. ${t("action")}: ${esc(SA(i))}. ${s.ap?t("apNote"):""} ${nx?t("nextGo",{d:`<b>${LN(nx.r)}</b>`,n:esc(SN(i+1)).toLowerCase()}):t("lastStep")}</p>${here.length?`<p>${t("atStage")} ${here.map(j=>`<b class="nw">${j.id}</b>`).join(", ")}</p>`:""}</div>`}
+  M().innerHTML=head(t("flow"),t("flowSub"))+`<div class="box flowwrap"><div class="flow">${g}</div></div><div class="vflow">${vlist}</div>${info}<div class="box"><p class="legend">${t("flowLegend")}</p></div>`;
+  document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{selStep=+b.dataset.st;vFlow();const e=document.getElementById("stepinfo");if(e&&window.innerWidth<820)e.scrollIntoView({behavior:"smooth",block:"center"})});
+}
+function vJobs(){M().innerHTML=head(t(me==="supplier"?"jobsSup":"jobs"),t("jobsSub"))+tbl(jobHead(),jobRows(visibleJobs().slice().reverse()),t("noOrders"))}
+function vDocs(){
+  const all=visibleDocs(),types=[...new Set(all.map(d=>d.code))],list=docFilter==="all"?all:all.filter(d=>d.code===docFilter);
+  M().innerHTML=head(t("docs"),t("docsSub"))+`<div class="box tabs"><button data-f="all" class="${docFilter==="all"?"on":""}">${t("all")}</button>${types.map(x=>`<button data-f="${x}" class="${docFilter===x?"on":""}">${x}</button>`).join("")}</div>`
+  +tbl([t("refNo"),t("document"),t("order"),t("dept"),t("by"),t("date"),t("value"),t("status")],list.map(d=>[[`<b>${d.no}</b>`,1],[esc(SN(SI(d.code)))],[d.job,1],[`<span class="dept" style="--c:${col(d.role)}">${LN(d.role)}</span>`,1],[esc(d.by)],[d.date,1],[rm(d.value),1],[`<span class="pill ${d.status==="revise"?"bad":"ok"}">${t(d.status)}</span>`,1]]),t("noDocs"));
+  document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{docFilter=b.dataset.f;vDocs()});
+}
+function vRfq(){
+  M().innerHTML=head(t("rfq"),t("rfqSub"))+`<form class="box" id="rf"><div class="fgrid">
+   <label class="field span2"><span>${t("itemSpec")}</span><input id="ri" required placeholder="Carbide step drill Ø5.0/Ø8.0 mm"></label>
+   <label class="field"><span>${t("qty")}</span><input id="rq" type="number" min="1" required value="100" inputmode="numeric"></label>
+   <label class="field"><span>${t("budget")}</span><input id="rv" type="number" min="1" required value="8000" inputmode="decimal"></label></div>
+   <button class="btn wide" type="submit">${t("submitRfq")}</button></form>`;
+  document.getElementById("rf").onsubmit=e=>{e.preventDefault();const j=mkJob(document.getElementById("ri").value.trim(),+document.getElementById("rq").value,+document.getElementById("rv").value,1);
+    j.docs[0].by=ROLES.customer.person;addLog(ROLES.customer.person,"lgRfq",{id:j.id});save();toast(t("tRfq",{no:j.docs[0].no}));view="jobs";render()};
+}
+function vHr(){
+  const mgr=me==="hr"||me==="gm",mine=S.leaves.filter(l=>mgr||l.role===me);
+  const st=s=>`<span class="pill ${s==="approved"?"ok":s==="rejected"?"bad":"wait"}">${t(s)}</span>`;
+  M().innerHTML=head(t(mgr?"hr":"myLeave"),t(mgr?"hrSubM":"hrSubS"))
+  +(mgr?`<div class="section"><h3>${t("staff")}</h3>${tbl([t("id"),t("name"),t("dept"),t("position"),t("joined"),t("leaveBal")],S.emps.map(e=>[[e.id,1],[`<b>${esc(e.name)}</b>`,1],[LN(e.dept),1],[esc(L(e.pos))],[e.join,1],[`${e.leave} ${t("days")}`,1]]),"")}</div>`
+     :`<form class="box" id="lvf"><div class="fgrid"><label class="field"><span>${t("from")}</span><input type="date" id="lf1" required></label><label class="field"><span>${t("until")}</span><input type="date" id="lf2" required></label><label class="field span2"><span>${t("reason")}</span><input id="lf3" required></label></div><button class="btn wide" type="submit">${t("applyLeave")}</button></form>`)
+  +`<div class="section"><h3>${t("leaveReqs")}</h3>${tbl([t("name"),t("from"),t("until"),t("daysCol"),t("reason"),t("status")],mine.map(l=>[[esc(l.name),1],[l.from,1],[l.to,1],[`${l.days}`,1],[esc(l.reason)],[st(l.status),1]]),t("noLeave"))}</div>`
+  +(mgr?`<div class="section"><h3>${t("awaiting")}</h3>${taskList()}</div>`:"");
+  const f=document.getElementById("lvf");
+  if(f)f.onsubmit=e=>{e.preventDefault();const a=document.getElementById("lf1").value,b=document.getElementById("lf2").value;if(b<a){toast(t("until")+" < "+t("from"));return}
+    S.leaves.push({id:"L"+(S.leaves.length+1),role:me,name:ROLES[me].person,from:a,to:b,days:Math.round((new Date(b)-new Date(a))/864e5)+1,reason:document.getElementById("lf3").value,status:"pending"});
+    addLog(ROLES[me].person,"lgApply");save();toast(t("tLeaveSent"));vHr()};
+  if(mgr)bindTasks();
+}
+function vSpec(){
+  const mod=i=>t(i<4?"mSales":i<=7?"mPur":i<=9?"mStore":i<=11?"mAP":i===12?"mProd":i===13?"mDel":"mAR");
+  M().innerHTML=head(t("spec"),t("specSub"))+tbl(["#",t("code"),t("document"),t("issuedBy"),t("sentTo"),t("type"),t("module")],STAGES.map((s,i)=>{const nx=STAGES[i+1];return [[`${i+1}`,1],[`<b>${s.c}</b>`,1],[esc(SN(i))],[`<span class="dept" style="--c:${col(s.r)}">${LN(s.r)}</span>`,1],[nx?`<span class="dept" style="--c:${col(nx.r)}">${LN(nx.r)}</span>`:t("archive"),1],[s.ap?`<span class="pill wait">${t("approval")}</span>`:t("docType"),1],[mod(i),1]]}),"");
+}
+function vAudit(){M().innerHTML=head(t("audit"),t("auditSub"))+tbl([t("time"),t("user"),t("event")],S.log.map(l=>[[l.t,1],[esc(l.by)],[esc(l.k?logText(l):l.msg)]]),"")}
+function vAdmin(){M().innerHTML=head(t("admin"),t("adminSub"))+`<div class="box"><button class="btn bad" id="rs">${t("reset")}</button></div>`;
+  document.getElementById("rs").onclick=()=>{if(confirm(t("resetQ"))){seed();save();toast(t("tReset"));render()}}}
+
+/* install + language */
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
+document.getElementById("installbtn").onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice.catch(()=>{});deferredPrompt=null}else document.getElementById("idlg").hidden=false};
+document.getElementById("iclose").onclick=()=>document.getElementById("idlg").hidden=true;
+document.getElementById("langsel").onchange=e=>{LANG=e.target.value;try{localStorage.setItem("emt-erp-lang",LANG)}catch(x){}render()};
+document.getElementById("logout").onclick=()=>{me=null;render()};
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+load();render();
+
+</script>
+</body>
+</html>
