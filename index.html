@@ -122,15 +122,18 @@ td.nw{white-space:nowrap}
 .task .tt div{font-size:13px;color:var(--muted)}
 .task .acts{display:flex;gap:6px;flex-wrap:wrap}
 
-/* swimlane flow */
-.flowwrap{overflow-x:auto;padding:10px}
-.flow{display:grid;grid-template-columns:128px repeat(17,108px);gap:6px;min-width:max-content}
-.lane{grid-column:1;font-family:var(--head);font-weight:600;font-size:14px;display:flex;align-items:center;padding:6px 10px;border-left:4px solid var(--c);background:var(--bg);border-radius:4px;min-height:84px;line-height:1.2}
-.lanebg{grid-column:2 / -1;background:repeating-linear-gradient(90deg,var(--bg) 0 108px,transparent 108px 114px);border-radius:4px;opacity:.6}
-.step{min-height:84px;border:1px solid var(--c);border-top:4px solid var(--c);border-radius:6px;background:var(--surface);padding:5px 7px;text-align:left;position:relative;z-index:1;display:flex;flex-direction:column;gap:1px;overflow:hidden}
-.step .n{color:var(--muted);font-size:11px;line-height:1}
-.step .c{font-family:var(--head);font-weight:700;font-size:15px;color:var(--c);line-height:1.1}
-.step .nm{font-size:12px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}
+/* swimlane flow: departments are columns, steps run top to bottom */
+.flowwrap{padding:10px}
+.flow{display:grid;grid-template-columns:44px repeat(6,minmax(0,1fr));grid-auto-rows:minmax(36px,auto);column-gap:6px;row-gap:4px}
+.fcorner{grid-row:1;grid-column:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:11px;font-weight:600;color:var(--muted)}
+.lane{grid-row:1;font-family:var(--head);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 4px;border-bottom:3px solid var(--c);background:var(--bg);border-radius:4px 4px 0 0;line-height:1.15;min-height:40px}
+.lanebg{grid-row:2 / span 17;background:var(--bg);border-radius:0 0 4px 4px;opacity:.6}
+.frow{grid-column:1 / -1;border-bottom:1px dashed var(--line);align-self:end;margin-bottom:-2px}
+.fnum{grid-column:1;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);font-weight:600}
+.step{border:1px solid var(--c);border-left:4px solid var(--c);border-radius:6px;background:var(--surface);padding:4px 8px;text-align:left;position:relative;z-index:1;display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;line-height:1.2}
+.step .c{font-family:var(--head);font-weight:700;font-size:14px;color:var(--c);flex:none}
+.step .nm{min-width:0;overflow-wrap:break-word;hyphens:auto}
+.step .q{position:static;margin-left:auto;flex:none}
 .q{position:absolute;right:5px;top:4px;background:var(--wait);color:#fff;border-radius:9px;font-size:11px;padding:0 6px;line-height:17px;font-style:normal}
 .step.sel,.vstep.sel{outline:2px solid var(--ink);outline-offset:1px}
 .vflow{display:none}
@@ -160,6 +163,42 @@ footer p{color:var(--muted);font-size:13px;flex:1 1 320px}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;width:max-content;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 
+
+/* guide */
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.guide{border-left:4px solid var(--brand)}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.ghead b{font-family:var(--head);font-size:17px}
+.guide ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.guide li{display:flex;gap:10px;align-items:flex-start}
+.guide li span:last-child{text-align:justify;flex:1;min-width:0}
+.gnum{flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--surface);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.gmark{display:inline-flex;vertical-align:middle;margin-right:6px;flex:none}
+.gmark::after{content:attr(data-n);width:20px;height:20px;border-radius:50%;background:var(--brand);color:var(--surface);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--surface);font-family:var(--body)}
+.login .guide{grid-column:1 / -1}
+#langmark .gmark{margin:0}
+.tbtn .ico{display:none}
+.tbtn.off{opacity:.6}
+.vcap{font-size:14px;color:var(--muted);padding:8px 12px}
+@media (max-width:640px){.tbtn .lbl{display:none}.tbtn .ico{display:inline}}
+
+/* tour */
+#tour{position:fixed;inset:0;z-index:50}
+#tour .tblock{position:fixed;inset:0}
+.tspot{position:fixed;border-radius:10px;box-shadow:0 0 0 3px var(--wait),0 0 0 200vmax rgba(8,12,20,.62);transition:top .25s,left .25s,width .25s,height .25s;pointer-events:none}
+.tcard{position:fixed;background:var(--surface);color:var(--ink);border-radius:12px;padding:14px 16px;width:min(360px,calc(100vw - 24px));box-shadow:0 12px 32px rgba(0,0,0,.35);border-top:4px solid var(--brand);transition:top .25s,left .25s}
+.tstep{font-size:12px;color:var(--muted);font-weight:600}
+.tcard h3{font-size:19px;margin:2px 0 6px}
+.tcard p{font-size:15px}
+.tdots{display:flex;gap:4px;margin:10px 0;flex-wrap:wrap}
+.tdots i{width:6px;height:6px;border-radius:3px;background:var(--line)}
+.tdots i.on{background:var(--brand);width:16px}
+.tbtns{display:flex;gap:6px;align-items:center}
+.tbtns .grow{flex:1}
+.btn:disabled{opacity:.4;cursor:default}
+nav.side button.tourbtn{color:var(--brand);font-weight:600}
+@media (max-width:640px){.tcard{left:12px;right:12px;width:auto;top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:reduce){.tspot,.tcard{transition:none}}
 @media (max-width:900px){
   .login{grid-template-columns:1fr}
   .shell{grid-template-columns:1fr;padding:10px;gap:10px}
@@ -207,7 +246,8 @@ footer p{color:var(--muted);font-size:13px;flex:1 1 320px}
   <div class="brandtxt"><b>EMT ERP</b><span id="appsub"></span></div>
   <div class="grow"></div>
   <div class="who" id="who"></div>
-  <select id="langsel"><option value="en">EN</option><option value="ms">BM</option><option value="th">ไทย</option></select>
+  <span id="langmark"></span><select id="langsel"><option value="en">EN</option><option value="ms">BM</option><option value="th">ไทย</option></select>
+  <button class="tbtn" id="guidebtn"></button>
   <button class="tbtn" id="installbtn">Install app</button>
   <button class="tbtn" id="logout" hidden>Sign out</button>
 </div></header>
@@ -218,6 +258,7 @@ footer p{color:var(--muted);font-size:13px;flex:1 1 320px}
   <p id="foot"></p>
 </div></footer>
 <div class="dlg" id="idlg" hidden><div class="box"><h3 id="ititle"></h3><p id="iios"></p><p id="iand"></p><button class="btn wide" id="iclose"></button></div></div>
+<div id="tour" hidden><div class="tblock"></div><div class="tspot"></div><div class="tcard" role="dialog" aria-modal="true" aria-live="polite"><div class="tstep"></div><h3></h3><p></p><div class="tdots"></div><div class="tbtns"><button class="btn sm ghost" id="tend"></button><span class="grow"></span><button class="btn sm ghost" id="tback"></button><button class="btn sm" id="tnext"></button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const STR={
@@ -333,8 +374,56 @@ const ROLES={gm:{person:"Ahmad Fadzil",pw:"gm123"},finance:{person:"Salmah Yusof
 const RL=r=>L(ROLE_L[r]),LN=r=>L(LANE_L[r]);
 const INTERNAL=["gm","finance","hr","office","production"];
 const LANES=["customer","office","gm","production","supplier","finance"];
-const DONE=STAGES.length,KEY="emt-erp-v1";
+const DONE=STAGES.length,KEY="emt-erp-v2";
 let S,me=null,view="dash",selStep=null,docFilter="all",deferredPrompt=null;
+let GUIDE=true;try{GUIDE=localStorage.getItem("emt-erp-guide")!=="off"}catch(e){}
+const GL={title:["How to use this page","Cara guna halaman ini","วิธีใช้หน้านี้"],off:["Turn off guide","Tutup panduan","ปิดคำแนะนำ"],on:["Guide: On","Panduan: Hidup","คำแนะนำ: เปิด"],offL:["Guide: Off","Panduan: Tutup","คำแนะนำ: ปิด"],
+role:["You are signed in as {r}. Your steps in the flow: {s}.","Anda log masuk sebagai {r}. Langkah anda dalam aliran: {s}.","คุณเข้าสู่ระบบในฐานะ {r} ขั้นตอนของคุณในลำดับเอกสาร: {s}"],
+roleNone:["You are signed in as {r}. HR does not hold order documents; your work is staff records and leave.","Anda log masuk sebagai {r}. HR tidak memegang dokumen pesanan; kerja anda ialah rekod pekerja dan cuti.","คุณเข้าสู่ระบบในฐานะ {r} ฝ่ายบุคคลไม่ได้ถือเอกสารคำสั่งซื้อ งานของคุณคือข้อมูลพนักงานและการลา"],
+vcap:["Step 1 at the top to step 17 at the bottom","Langkah 1 di atas hingga langkah 17 di bawah","ขั้นที่ 1 ด้านบนถึงขั้นที่ 17 ด้านล่าง"]};
+const GT={
+login:{en:["Tap a department tile to fill in its demo user ID and password.","Press Sign in. Each department sees only its own documents and actions.","Use EN / BM / ไทย at the top to change language. The Guide button turns these notes on or off."],
+ ms:["Tekan petak jabatan untuk mengisi ID dan kata laluan demo.","Tekan Log masuk. Setiap jabatan hanya melihat dokumen dan tindakannya sendiri.","Guna EN / BM / ไทย di atas untuk menukar bahasa. Butang Panduan menghidupkan atau menutup nota ini."],
+ th:["แตะช่องของแผนกเพื่อกรอกชื่อผู้ใช้และรหัสผ่านทดลอง","กด เข้าสู่ระบบ แต่ละแผนกจะเห็นเฉพาะเอกสารและงานของตนเอง","ใช้ EN / BM / ไทย ด้านบนเพื่อเปลี่ยนภาษา ปุ่ม คำแนะนำ ใช้เปิดหรือปิดข้อความเหล่านี้"]},
+dash:{en:["These cards summarise your work: actions waiting for you, active orders and, for the General Manager and Finance, money coming in and going out.","Each card in My actions is a document waiting for your department. Press the green button to complete the step and pass it on. At approval steps the General Manager can press Reject to send it back.","Order status lists the latest orders, the step each one is at, the department holding it and a progress bar."],
+ ms:["Kad ini meringkaskan kerja anda: tindakan yang menunggu, pesanan aktif dan, bagi Pengurus Besar dan Kewangan, wang masuk dan keluar.","Setiap kad dalam Tindakan saya ialah dokumen yang menunggu jabatan anda. Tekan butang hijau untuk selesaikan langkah itu dan hantar ke jabatan seterusnya. Pada langkah kelulusan, Pengurus Besar boleh tekan Tolak untuk menghantarnya semula.","Status pesanan menyenaraikan pesanan terkini, langkah semasa, jabatan yang memegangnya dan bar kemajuan."],
+ th:["การ์ดเหล่านี้สรุปงานของคุณ ได้แก่ งานที่รออยู่ คำสั่งซื้อที่ดำเนินอยู่ และสำหรับผู้จัดการทั่วไปและฝ่ายการเงิน คือเงินเข้าและเงินออก","การ์ดแต่ละใบใน งานของฉัน คือเอกสารที่รอแผนกของคุณ กดปุ่มสีเขียวเพื่อทำขั้นตอนให้เสร็จและส่งต่อ ในขั้นตอนอนุมัติ ผู้จัดการทั่วไปสามารถกด ปฏิเสธ เพื่อส่งกลับ","สถานะคำสั่งซื้อแสดงคำสั่งซื้อล่าสุด ขั้นตอนปัจจุบัน แผนกที่ถืออยู่ และแถบความคืบหน้า"]},
+flow:{en:["Each column is one department. A box under a column means that department handles the document at that step.","The Step column runs from 1 at the top to 17 at the bottom. Read it downwards to follow one order from enquiry to receipt.","Tap any box to see its owner, the action needed and where the document goes next. An amber number means orders are waiting at that step.","Steps 1–4 win the order, 5–8 plan the work and buy carbide, 9–12 receive the material and pay the supplier, 13–17 deliver the tools and collect payment."],
+ ms:["Setiap lajur ialah satu jabatan. Kotak di bawah sesuatu lajur bermaksud jabatan itu yang mengendalikan dokumen pada langkah tersebut.","Lajur Langkah bermula dengan 1 di atas hingga 17 di bawah. Baca dari atas ke bawah untuk mengikut satu pesanan, dari pertanyaan harga sehingga resit.","Tekan mana-mana kotak untuk melihat pemiliknya, tindakan yang perlu dan ke mana dokumen itu pergi seterusnya. Nombor kuning bermaksud ada pesanan yang sedang menunggu di langkah itu.","Langkah 1–4 untuk mendapatkan pesanan, 5–8 merancang kerja dan membeli karbida, 9–12 menerima bahan dan membayar pembekal, 13–17 menghantar alat dan mengutip bayaran."],
+ th:["แต่ละคอลัมน์คือหนึ่งแผนก กล่องที่อยู่ใต้คอลัมน์ใดหมายถึงแผนกนั้นรับผิดชอบเอกสารในขั้นตอนนั้น","คอลัมน์ ขั้น เริ่มจาก 1 ด้านบนถึง 17 ด้านล่าง อ่านจากบนลงล่างเพื่อติดตามคำสั่งซื้อหนึ่งรายการ ตั้งแต่สอบถามราคาจนถึงออกใบเสร็จ","แตะกล่องใดก็ได้เพื่อดูผู้รับผิดชอบ สิ่งที่ต้องทำ และเอกสารจะไปที่ใดต่อ ตัวเลขสีส้มหมายถึงมีคำสั่งซื้อรออยู่ในขั้นตอนนั้น","ขั้นที่ 1–4 ได้คำสั่งซื้อ 5–8 วางแผนงานและซื้อคาร์ไบด์ 9–12 รับวัตถุดิบและชำระเงินซัพพลายเออร์ 13–17 ส่งเครื่องมือและเก็บเงิน"]},
+jobs:{en:["Each row is one customer order with its item, quantity and value.","Current step and With show where the order is now and which department must act next.","The progress bar shows how far the order has travelled through the 17 steps."],
+ ms:["Setiap baris ialah satu pesanan pelanggan bersama item, kuantiti dan nilainya.","Peringkat semasa dan Di tangan menunjukkan kedudukan pesanan sekarang dan jabatan yang perlu bertindak seterusnya.","Bar kemajuan menunjukkan sejauh mana pesanan telah bergerak melalui 17 langkah."],
+ th:["แต่ละแถวคือคำสั่งซื้อของลูกค้าหนึ่งรายการ พร้อมรายการสินค้า จำนวน และมูลค่า","ขั้นตอนปัจจุบัน และ อยู่ที่ บอกว่าคำสั่งซื้ออยู่ตรงไหนและแผนกใดต้องดำเนินการต่อ","แถบความคืบหน้าแสดงว่าคำสั่งซื้อผ่าน 17 ขั้นตอนไปแล้วเท่าใด"]},
+docs:{en:["Tap a code such as PO or INV to show only that document type. All shows everything.","Every document gets its own reference number in the format EMT-CODE-YEAR-NUMBER.","Issued or Approved means the step is done. Needs revision means it was rejected and has to be redone."],
+ ms:["Tekan kod seperti PO atau INV untuk memaparkan jenis dokumen itu sahaja. Semua memaparkan kesemuanya.","Setiap dokumen mendapat nombor rujukan sendiri dalam format EMT-KOD-TAHUN-NOMBOR.","Dikeluarkan atau Lulus bermaksud langkah itu selesai. Perlu pinda bermaksud dokumen itu ditolak dan perlu dibuat semula."],
+ th:["แตะรหัส เช่น PO หรือ INV เพื่อแสดงเฉพาะเอกสารประเภทนั้น ทั้งหมด จะแสดงทุกฉบับ","เอกสารทุกฉบับมีเลขที่อ้างอิงของตัวเองในรูปแบบ EMT-รหัส-ปี-ลำดับ","ออกแล้ว หรือ อนุมัติ หมายถึงขั้นตอนเสร็จแล้ว ต้องแก้ไข หมายถึงถูกปฏิเสธและต้องทำใหม่"]},
+rfq:{en:["Describe the tool you need, for example type, diameter and material.","Enter the quantity and your target budget in RM.","Press Submit RFQ. The office receives it immediately, and you can follow it under Orders."],
+ ms:["Terangkan alat yang diperlukan, contohnya jenis, diameter dan bahan.","Masukkan kuantiti dan bajet sasaran dalam RM.","Tekan Hantar RFQ. Pejabat menerimanya serta-merta, dan anda boleh menjejaknya di tab Pesanan."],
+ th:["อธิบายเครื่องมือที่ต้องการ เช่น ประเภท เส้นผ่านศูนย์กลาง และวัสดุ","กรอกจำนวนและงบประมาณเป็น RM","กด ส่ง RFQ สำนักงานจะได้รับทันที และคุณติดตามได้ในแท็บ คำสั่งซื้อ"]},
+hrM:{en:["The staff list shows each employee, department, position and leave balance.","Leave requests lists every application with its status.","Under Awaiting approval, press Approve leave or Reject. The decision is recorded in the audit trail."],
+ ms:["Senarai pekerja memaparkan setiap pekerja, jabatan, jawatan dan baki cuti.","Permohonan cuti menyenaraikan semua permohonan bersama statusnya.","Di bawah Menunggu kelulusan, tekan Luluskan cuti atau Tolak. Keputusan direkodkan dalam jejak audit."],
+ th:["รายชื่อพนักงานแสดงพนักงานแต่ละคน แผนก ตำแหน่ง และวันลาคงเหลือ","คำขอลาแสดงใบลาทุกใบพร้อมสถานะ","ในส่วน รออนุมัติ กด อนุมัติการลา หรือ ปฏิเสธ การตัดสินใจจะถูกบันทึกในบันทึกการตรวจสอบ"]},
+hrS:{en:["Choose the first and last day of your leave.","Write a short reason.","Press Apply for leave. HR is notified, and the status appears in the list below."],
+ ms:["Pilih hari pertama dan hari terakhir cuti anda.","Tulis sebab ringkas.","Tekan Mohon cuti. HR akan menerimanya, dan status dipaparkan dalam senarai di bawah."],
+ th:["เลือกวันแรกและวันสุดท้ายของการลา","เขียนเหตุผลสั้น ๆ","กด ยื่นใบลา ฝ่ายบุคคลจะได้รับคำขอ และสถานะจะแสดงในรายการด้านล่าง"]},
+spec:{en:["Each row is one rule: which department issues the document and where it goes next.","Rows marked Approval are checkpoints where the General Manager must agree before work continues.","Module shows which part of a standard ERP the step belongs to, such as Sales, Purchasing or Receivables."],
+ ms:["Setiap baris ialah satu peraturan: jabatan yang mengeluarkan dokumen dan ke mana ia dihantar seterusnya.","Baris bertanda Kelulusan ialah titik semakan di mana Pengurus Besar mesti bersetuju sebelum kerja diteruskan.","Modul menunjukkan bahagian ERP standard bagi langkah itu, seperti Jualan, Perolehan atau Akaun belum terima."],
+ th:["แต่ละแถวคือกฎหนึ่งข้อ: แผนกใดออกเอกสาร และเอกสารจะส่งต่อไปที่ใด","แถวที่ระบุว่า อนุมัติ คือจุดตรวจที่ผู้จัดการทั่วไปต้องเห็นชอบก่อนดำเนินงานต่อ","โมดูลแสดงว่าขั้นตอนนั้นอยู่ในส่วนใดของ ERP มาตรฐาน เช่น การขาย การจัดซื้อ หรือ ลูกหนี้"]},
+audit:{en:["Every sign-in, action, approval and rejection is recorded here with the time and the user's name, newest first. Use it to check who did what and when."],
+ ms:["Setiap log masuk, tindakan, kelulusan dan penolakan direkodkan di sini bersama masa dan nama pengguna, terbaru di atas. Gunakannya untuk menyemak siapa buat apa dan bila."],
+ th:["ทุกการเข้าสู่ระบบ การดำเนินการ การอนุมัติ และการปฏิเสธ จะบันทึกไว้ที่นี่พร้อมเวลาและชื่อผู้ใช้ เรียงจากล่าสุด ใช้ตรวจสอบว่าใครทำอะไรเมื่อใด"]},
+admin:{en:["Reset demo data returns the system to its starting orders. Use it before showing the ERP to someone new."],
+ ms:["Set semula data demo mengembalikan sistem kepada pesanan permulaan. Gunakannya sebelum menunjukkan ERP kepada orang baharu."],
+ th:["รีเซ็ตข้อมูลเดโมจะคืนระบบไปยังคำสั่งซื้อเริ่มต้น ใช้ก่อนสาธิต ERP ให้ผู้ใช้ใหม่"]}
+};
+GT.audit.en[0]=GT.audit.en[0].replace("user's","user’s");
+const gd=n=>GUIDE?`<span class="gmark" data-n="${n}"></span>`:"";
+function guideBox(k,extra){if(!GUIDE)return "";const items=GT[k][LANG]||GT[k].en;
+  return `<div class="box guide"><div class="ghead"><b>💡 ${L(GL.title)}</b><span class="acts" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-tour>▶ ${L(TT.tour)}</button><button class="btn sm ghost" data-goff>${L(GL.off)}</button></span></div>${extra?`<p>${extra}</p>`:""}<ol>${items.map((x,i)=>`<li><span class="gnum">${i+1}</span><span>${esc(x)}</span></li>`).join("")}</ol></div>`}
+function setGuide(v){GUIDE=v;try{localStorage.setItem("emt-erp-guide",v?"on":"off")}catch(e){}render()}
+document.addEventListener("click",e=>{if(e.target.closest("[data-goff]"))setGuide(false)});
+function roleLine(){const s=STAGES.map((x,i)=>x.r===me?`${i+1} ${x.c}`:null).filter(Boolean);return esc(L(s.length?GL.role:GL.roleNone).replace("{r}",RL(me)).replace("{s}",s.join(", ")))}
+
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
 const rm=v=>"RM "+Number(v).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
 const today=()=>new Date().toISOString().slice(0,10);
@@ -388,7 +477,7 @@ function toast(m){const e=document.getElementById("toast");e.textContent=m;e.cla
 /* responsive table: rows = arrays of [html, nowrap?] */
 function tbl(h,rows,empty){
   if(!rows.length)return `<div class="box empty">${empty}</div>`;
-  return `<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${esc(h[i])}"${c[1]?' class="nw"':""}><span>${c[0]}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return `<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${esc(String(h[i]).replace(/<[^>]*>/g,""))}"${c[1]?' class="nw"':""}><span>${c[0]}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
 /* chrome */
@@ -396,7 +485,9 @@ function chrome(){
   document.documentElement.lang=LANG==="ms"?"ms":LANG;
   document.getElementById("appsub").textContent=t("appSub");
   const ls=document.getElementById("langsel");ls.value=LANG;ls.setAttribute("aria-label",t("lang"));
-  const ib=document.getElementById("installbtn");ib.textContent=t("install");
+  const ib=document.getElementById("installbtn");ib.innerHTML=`<span class="ico">⬇</span><span class="lbl">${t("install")}</span>`;ib.title=t("install");
+  const gb=document.getElementById("guidebtn");gb.innerHTML=`<span class="ico">💡</span><span class="lbl">${L(GUIDE?GL.on:GL.offL)}</span>`;gb.title=L(GUIDE?GL.on:GL.offL);gb.classList.toggle("off",!GUIDE);gb.setAttribute("aria-pressed",GUIDE);
+  document.getElementById("langmark").innerHTML=me?"":gd(3);
   ib.hidden=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
   const lo=document.getElementById("logout");lo.hidden=!me;lo.textContent=t("signOut");
   document.getElementById("who").innerHTML=me?`<b>${esc(me==="customer"||me==="supplier"?RL(me):ROLES[me].person)}</b><span>${esc(me==="customer"||me==="supplier"?ROLES[me].person:RL(me))}</span>`:"";
@@ -411,15 +502,15 @@ function render(){chrome();if(!me)return renderLogin();renderShell()}
 
 function renderLogin(){
   const tiles=Object.keys(ROLES).map(k=>`<button class="acct" style="--c:${col(k==="hr"?"hr":k)}" data-q="${k}"><b>${esc(RL(k))}</b><span>${k} / ${ROLES[k].pw}</span></button>`).join("");
-  document.getElementById("app").innerHTML=`<div class="login">
+  document.getElementById("app").innerHTML=`<div class="login">${guideBox("login")}
    <section class="box intro"><img class="biglogo" src="logo.png" alt="EMT Precision"><h1>${t("loginH")}</h1><p>${t("lede1")}</p><p>${t("lede2")}</p></section>
    <section class="box"><form id="lf">
      <label class="field"><span>${t("userId")}</span><input id="lu" autocomplete="username" autocapitalize="off" required></label>
      <label class="field"><span>${t("password")}</span><input id="lp" type="password" autocomplete="current-password" required></label>
-     <div class="err" id="le"></div><button class="btn wide" type="submit">${t("signIn")}</button></form>
-     <h3 class="mini">${t("demo")}</h3><div class="accts">${tiles}</div></section></div>`;
+     <div class="err" id="le"></div><button class="btn wide" type="submit">${gd(2)}${t("signIn")}</button></form>
+     <h3 class="mini">${gd(1)}${t("demo")}</h3><div class="accts">${tiles}</div></section></div>`;
   document.getElementById("lf").onsubmit=e=>{e.preventDefault();const u=document.getElementById("lu").value.trim().toLowerCase(),p=document.getElementById("lp").value;
-    if(ROLES[u]&&ROLES[u].pw===p){me=u;view="dash";addLog(ROLES[u].person,"lgLogin",{rr:u});save();render()}else document.getElementById("le").textContent=t("loginErr")};
+    if(ROLES[u]&&ROLES[u].pw===p){me=u;view="dash";addLog(ROLES[u].person,"lgLogin",{rr:u});save();render();maybeTour()}else document.getElementById("le").textContent=t("loginErr")};
   document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{document.getElementById("lu").value=b.dataset.q;document.getElementById("lp").value=ROLES[b.dataset.q].pw});
 }
 function menu(){
@@ -432,7 +523,7 @@ function menu(){
 }
 function renderShell(){
   const tc=myTasks().length+pendingLeave().length;
-  const nav=menu().map(([k,l])=>`<button data-v="${k}" class="${view===k?"on":""}"><span>${t(l)}</span>${k==="dash"&&tc?`<i class="cnt">${tc}</i>`:""}</button>`).join("");
+  const nav=menu().map(([k,l])=>`<button data-v="${k}" class="${view===k?"on":""}"><span>${t(l)}</span>${k==="dash"&&tc?`<i class="cnt">${tc}</i>`:""}</button>`).join("")+`<button class="tourbtn" data-tour>▶ ${L(TT.tourNav)}</button>`;
   document.getElementById("app").innerHTML=`<div class="shell"><nav class="side"><div class="role" style="--c:${col(me)}"><b>${esc(RL(me))}</b><span>${esc(ROLES[me].person)}</span></div>${nav}</nav><main id="main"></main></div>`;
   document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{view=b.dataset.v;selStep=null;render();window.scrollTo(0,0)});
   const on=document.querySelector("nav.side button.on");if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
@@ -449,7 +540,7 @@ function kpis(){
   if(me==="production")k.push([S.jobs.filter(j=>j.stage>4&&j.stage<=12).length,"kWIP"]);
   if(me==="hr")k.push([S.emps.length,"kEmp"],[S.leaves.filter(l=>l.status==="pending").length,"kLeave"]);
   if(me==="customer")k.push([jobs.filter(j=>j.stage>=DONE).length,"kDone"]);
-  return `<div class="kpis">${k.map(([v,l])=>`<div class="box kpi"><div class="v">${v}</div><div class="l">${t(l)}</div></div>`).join("")}</div>`;
+  return `<div class="kpis">${k.map(([v,l],i)=>`<div class="box kpi"><div class="v">${v}</div><div class="l">${i?"":gd(1)}${t(l)}</div></div>`).join("")}</div>`;
 }
 function taskList(){
   const tk=myTasks(),lv=pendingLeave();
@@ -470,47 +561,47 @@ function jobRows(jobs){return jobs.map(j=>{const done=j.stage>=DONE,s=STAGES[j.s
   [done?`<span class="pill ok">${t("completed")}</span>`:`<span class="pill wait">${s.c}</span> ${esc(SN(j.stage))}`],
   [done?"–":`<span class="dept" style="--c:${col(s.r)}">${LN(s.r)}</span>`,1],
   [`<div class="bar"><i style="width:${Math.round(j.stage/DONE*100)}%"></i></div>`]]})}
-const jobHead=()=>[t("id"),t("item"),t("qty"),t("value"),t("stage"),t("holder"),t("progress")];
+const jobHead=m=>[(m?gd(1):"")+t("id"),t("item"),t("qty"),t("value"),(m?gd(2):"")+t("stage"),t("holder"),(m?gd(3):"")+t("progress")];
 function vDash(){
-  M().innerHTML=head(t("dash"),t("dashSub"))+kpis()+`<div class="section"><h3>${t("myActions")}</h3>${taskList()}</div><div class="section"><h3>${t("orderStatus")}</h3>${tbl(jobHead(),jobRows(visibleJobs().slice(-5).reverse()),t("noOrders"))}</div>`;
+  M().innerHTML=head(t("dash"),t("dashSub"))+guideBox("dash",roleLine())+kpis()+`<div class="section" id="g-tasks"><h3>${gd(2)}${t("myActions")}</h3>${taskList()}</div><div class="section" id="g-orders"><h3>${gd(3)}${t("orderStatus")}</h3>${tbl(jobHead(),jobRows(visibleJobs().slice(-5).reverse()),t("noOrders"))}</div>`;
   bindTasks();
 }
 function vFlow(){
   const cnt=STAGES.map((_,i)=>visibleJobs().filter(j=>j.stage===i).length);
-  let g="";
-  LANES.forEach((ln,r)=>{g+=`<div class="lane" style="--c:${col(ln)};grid-row:${r+1}">${LN(ln)}</div><div class="lanebg" style="grid-row:${r+1}"></div>`});
-  STAGES.forEach((s,i)=>{g+=`<button class="step ${selStep===i?"sel":""}" data-st="${i}" style="--c:${col(s.r)};grid-row:${LANES.indexOf(s.r)+1};grid-column:${i+2}"><span class="n">${i+1}</span><span class="c">${s.c}</span><span class="nm">${esc(SN(i))}</span>${cnt[i]?`<span class="q">${cnt[i]}</span>`:""}</button>`});
-  const vlist=STAGES.map((s,i)=>`<button class="vstep ${selStep===i?"sel":""}" data-st="${i}" style="--c:${col(s.r)}"><span class="vn">${i+1}</span><span class="vb"><span class="vt"><b>${s.c}</b> ${esc(SN(i))}</span><span class="dept" style="--c:${col(s.r)}">${LN(s.r)}</span></span>${cnt[i]?`<span class="q">${cnt[i]}</span>`:""}</button>`).join("");
+  let g=`<div class="fcorner">${gd(2)}${["Step","Langkah","ขั้น"][LI[LANG]]}</div>`;
+  LANES.forEach((ln,c)=>{g+=`<div class="lane" style="--c:${col(ln)};grid-column:${c+2}">${c?"":gd(1)}${LN(ln)}</div><div class="lanebg" style="grid-column:${c+2}"></div>`});
+  STAGES.forEach((s,i)=>{g+=`<div class="frow" style="grid-row:${i+2}"></div><div class="fnum" style="grid-row:${i+2}">${i+1}</div><button class="step ${selStep===i?"sel":""}" data-st="${i}" style="--c:${col(s.r)};grid-row:${i+2};grid-column:${LANES.indexOf(s.r)+2}"><span class="c">${s.c}</span><span class="nm">${esc(SN(i))}</span>${i?"":gd(3)}${cnt[i]?`<span class="q">${cnt[i]}</span>`:""}</button>`});
+  const vlist=STAGES.map((s,i)=>`<button class="vstep ${selStep===i?"sel":""}" data-st="${i}" style="--c:${col(s.r)}"><span class="vn">${i+1}</span><span class="vb"><span class="vt"><b>${s.c}</b> ${esc(SN(i))}</span><span class="dept" style="--c:${col(s.r)}">${i?"":gd(1)}${LN(s.r)}</span></span>${i?"":gd(3)}${cnt[i]?`<span class="q">${cnt[i]}</span>`:""}</button>`).join("");
   let info="";
   if(selStep!==null){const i=selStep,s=STAGES[i],nx=STAGES[i+1],here=visibleJobs().filter(j=>j.stage===i);
     info=`<div class="box stepinfo" id="stepinfo"><h3>${i+1}. ${s.c}: ${esc(SN(i))}</h3><p>${t("owner")}: <b>${LN(s.r)}</b>. ${t("action")}: ${esc(SA(i))}. ${s.ap?t("apNote"):""} ${nx?t("nextGo",{d:`<b>${LN(nx.r)}</b>`,n:esc(SN(i+1)).toLowerCase()}):t("lastStep")}</p>${here.length?`<p>${t("atStage")} ${here.map(j=>`<b class="nw">${j.id}</b>`).join(", ")}</p>`:""}</div>`}
-  M().innerHTML=head(t("flow"),t("flowSub"))+`<div class="box flowwrap"><div class="flow">${g}</div></div><div class="vflow">${vlist}</div>${info}<div class="box"><p class="legend">${t("flowLegend")}</p></div>`;
+  M().innerHTML=head(t("flow"),t("flowSub"))+guideBox("flow")+`<div class="box flowwrap"><div class="flow">${g}</div></div><div class="vflow">${GUIDE?`<div class="box vcap">${gd(2)}${esc(L(GL.vcap))}</div>`:""}${vlist}</div>${info}<div class="box"><p class="legend">${gd(4)}${t("flowLegend")}</p></div>`;
   document.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{selStep=+b.dataset.st;vFlow();const e=document.getElementById("stepinfo");if(e&&window.innerWidth<820)e.scrollIntoView({behavior:"smooth",block:"center"})});
 }
-function vJobs(){M().innerHTML=head(t(me==="supplier"?"jobsSup":"jobs"),t("jobsSub"))+tbl(jobHead(),jobRows(visibleJobs().slice().reverse()),t("noOrders"))}
+function vJobs(){M().innerHTML=head(t(me==="supplier"?"jobsSup":"jobs"),t("jobsSub"))+guideBox("jobs")+tbl(jobHead(1),jobRows(visibleJobs().slice().reverse()),t("noOrders"))}
 function vDocs(){
   const all=visibleDocs(),types=[...new Set(all.map(d=>d.code))],list=docFilter==="all"?all:all.filter(d=>d.code===docFilter);
-  M().innerHTML=head(t("docs"),t("docsSub"))+`<div class="box tabs"><button data-f="all" class="${docFilter==="all"?"on":""}">${t("all")}</button>${types.map(x=>`<button data-f="${x}" class="${docFilter===x?"on":""}">${x}</button>`).join("")}</div>`
-  +tbl([t("refNo"),t("document"),t("order"),t("dept"),t("by"),t("date"),t("value"),t("status")],list.map(d=>[[`<b>${d.no}</b>`,1],[esc(SN(SI(d.code)))],[d.job,1],[`<span class="dept" style="--c:${col(d.role)}">${LN(d.role)}</span>`,1],[esc(d.by)],[d.date,1],[rm(d.value),1],[`<span class="pill ${d.status==="revise"?"bad":"ok"}">${t(d.status)}</span>`,1]]),t("noDocs"));
+  M().innerHTML=head(t("docs"),t("docsSub"))+guideBox("docs")+`<div class="box tabs">${gd(1)}<button data-f="all" class="${docFilter==="all"?"on":""}">${t("all")}</button>${types.map(x=>`<button data-f="${x}" class="${docFilter===x?"on":""}">${x}</button>`).join("")}</div>`
+  +tbl([gd(2)+t("refNo"),t("document"),t("order"),t("dept"),t("by"),t("date"),t("value"),gd(3)+t("status")],list.map(d=>[[`<b>${d.no}</b>`,1],[esc(SN(SI(d.code)))],[d.job,1],[`<span class="dept" style="--c:${col(d.role)}">${LN(d.role)}</span>`,1],[esc(d.by)],[d.date,1],[rm(d.value),1],[`<span class="pill ${d.status==="revise"?"bad":"ok"}">${t(d.status)}</span>`,1]]),t("noDocs"));
   document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{docFilter=b.dataset.f;vDocs()});
 }
 function vRfq(){
-  M().innerHTML=head(t("rfq"),t("rfqSub"))+`<form class="box" id="rf"><div class="fgrid">
-   <label class="field span2"><span>${t("itemSpec")}</span><input id="ri" required placeholder="Carbide step drill Ø5.0/Ø8.0 mm"></label>
-   <label class="field"><span>${t("qty")}</span><input id="rq" type="number" min="1" required value="100" inputmode="numeric"></label>
+  M().innerHTML=head(t("rfq"),t("rfqSub"))+guideBox("rfq")+`<form class="box" id="rf"><div class="fgrid">
+   <label class="field span2"><span>${gd(1)}${t("itemSpec")}</span><input id="ri" required placeholder="Carbide step drill Ø5.0/Ø8.0 mm"></label>
+   <label class="field"><span>${gd(2)}${t("qty")}</span><input id="rq" type="number" min="1" required value="100" inputmode="numeric"></label>
    <label class="field"><span>${t("budget")}</span><input id="rv" type="number" min="1" required value="8000" inputmode="decimal"></label></div>
-   <button class="btn wide" type="submit">${t("submitRfq")}</button></form>`;
+   <button class="btn wide" type="submit">${gd(3)}${t("submitRfq")}</button></form>`;
   document.getElementById("rf").onsubmit=e=>{e.preventDefault();const j=mkJob(document.getElementById("ri").value.trim(),+document.getElementById("rq").value,+document.getElementById("rv").value,1);
     j.docs[0].by=ROLES.customer.person;addLog(ROLES.customer.person,"lgRfq",{id:j.id});save();toast(t("tRfq",{no:j.docs[0].no}));view="jobs";render()};
 }
 function vHr(){
   const mgr=me==="hr"||me==="gm",mine=S.leaves.filter(l=>mgr||l.role===me);
   const st=s=>`<span class="pill ${s==="approved"?"ok":s==="rejected"?"bad":"wait"}">${t(s)}</span>`;
-  M().innerHTML=head(t(mgr?"hr":"myLeave"),t(mgr?"hrSubM":"hrSubS"))
-  +(mgr?`<div class="section"><h3>${t("staff")}</h3>${tbl([t("id"),t("name"),t("dept"),t("position"),t("joined"),t("leaveBal")],S.emps.map(e=>[[e.id,1],[`<b>${esc(e.name)}</b>`,1],[LN(e.dept),1],[esc(L(e.pos))],[e.join,1],[`${e.leave} ${t("days")}`,1]]),"")}</div>`
-     :`<form class="box" id="lvf"><div class="fgrid"><label class="field"><span>${t("from")}</span><input type="date" id="lf1" required></label><label class="field"><span>${t("until")}</span><input type="date" id="lf2" required></label><label class="field span2"><span>${t("reason")}</span><input id="lf3" required></label></div><button class="btn wide" type="submit">${t("applyLeave")}</button></form>`)
-  +`<div class="section"><h3>${t("leaveReqs")}</h3>${tbl([t("name"),t("from"),t("until"),t("daysCol"),t("reason"),t("status")],mine.map(l=>[[esc(l.name),1],[l.from,1],[l.to,1],[`${l.days}`,1],[esc(l.reason)],[st(l.status),1]]),t("noLeave"))}</div>`
-  +(mgr?`<div class="section"><h3>${t("awaiting")}</h3>${taskList()}</div>`:"");
+  M().innerHTML=head(t(mgr?"hr":"myLeave"),t(mgr?"hrSubM":"hrSubS"))+guideBox(mgr?"hrM":"hrS")
+  +(mgr?`<div class="section"><h3>${gd(1)}${t("staff")}</h3>${tbl([t("id"),t("name"),t("dept"),t("position"),t("joined"),t("leaveBal")],S.emps.map(e=>[[e.id,1],[`<b>${esc(e.name)}</b>`,1],[LN(e.dept),1],[esc(L(e.pos))],[e.join,1],[`${e.leave} ${t("days")}`,1]]),"")}</div>`
+     :`<form class="box" id="lvf"><div class="fgrid"><label class="field"><span>${gd(1)}${t("from")}</span><input type="date" id="lf1" required></label><label class="field"><span>${t("until")}</span><input type="date" id="lf2" required></label><label class="field span2"><span>${gd(2)}${t("reason")}</span><input id="lf3" required></label></div><button class="btn wide" type="submit">${gd(3)}${t("applyLeave")}</button></form>`)
+  +`<div class="section"><h3>${mgr?gd(2):""}${t("leaveReqs")}</h3>${tbl([t("name"),t("from"),t("until"),t("daysCol"),t("reason"),t("status")],mine.map(l=>[[esc(l.name),1],[l.from,1],[l.to,1],[`${l.days}`,1],[esc(l.reason)],[st(l.status),1]]),t("noLeave"))}</div>`
+  +(mgr?`<div class="section"><h3>${gd(3)}${t("awaiting")}</h3>${taskList()}</div>`:"");
   const f=document.getElementById("lvf");
   if(f)f.onsubmit=e=>{e.preventDefault();const a=document.getElementById("lf1").value,b=document.getElementById("lf2").value;if(b<a){toast(t("until")+" < "+t("from"));return}
     S.leaves.push({id:"L"+(S.leaves.length+1),role:me,name:ROLES[me].person,from:a,to:b,days:Math.round((new Date(b)-new Date(a))/864e5)+1,reason:document.getElementById("lf3").value,status:"pending"});
@@ -519,20 +610,98 @@ function vHr(){
 }
 function vSpec(){
   const mod=i=>t(i<4?"mSales":i<=7?"mPur":i<=9?"mStore":i<=11?"mAP":i===12?"mProd":i===13?"mDel":"mAR");
-  M().innerHTML=head(t("spec"),t("specSub"))+tbl(["#",t("code"),t("document"),t("issuedBy"),t("sentTo"),t("type"),t("module")],STAGES.map((s,i)=>{const nx=STAGES[i+1];return [[`${i+1}`,1],[`<b>${s.c}</b>`,1],[esc(SN(i))],[`<span class="dept" style="--c:${col(s.r)}">${LN(s.r)}</span>`,1],[nx?`<span class="dept" style="--c:${col(nx.r)}">${LN(nx.r)}</span>`:t("archive"),1],[s.ap?`<span class="pill wait">${t("approval")}</span>`:t("docType"),1],[mod(i),1]]}),"");
+  M().innerHTML=head(t("spec"),t("specSub"))+guideBox("spec")+tbl(["#",t("code"),t("document"),gd(1)+t("issuedBy"),t("sentTo"),gd(2)+t("type"),gd(3)+t("module")],STAGES.map((s,i)=>{const nx=STAGES[i+1];return [[`${i+1}`,1],[`<b>${s.c}</b>`,1],[esc(SN(i))],[`<span class="dept" style="--c:${col(s.r)}">${LN(s.r)}</span>`,1],[nx?`<span class="dept" style="--c:${col(nx.r)}">${LN(nx.r)}</span>`:t("archive"),1],[s.ap?`<span class="pill wait">${t("approval")}</span>`:t("docType"),1],[mod(i),1]]}),"");
 }
-function vAudit(){M().innerHTML=head(t("audit"),t("auditSub"))+tbl([t("time"),t("user"),t("event")],S.log.map(l=>[[l.t,1],[esc(l.by)],[esc(l.k?logText(l):l.msg)]]),"")}
-function vAdmin(){M().innerHTML=head(t("admin"),t("adminSub"))+`<div class="box"><button class="btn bad" id="rs">${t("reset")}</button></div>`;
+function vAudit(){M().innerHTML=head(t("audit"),t("auditSub"))+guideBox("audit")+tbl([gd(1)+t("time"),t("user"),t("event")],S.log.map(l=>[[l.t,1],[esc(l.by)],[esc(l.k?logText(l):l.msg)]]),"")}
+function vAdmin(){M().innerHTML=head(t("admin"),t("adminSub"))+guideBox("admin")+`<div class="box"><button class="btn bad" id="rs">${gd(1)}${t("reset")}</button></div>`;
   document.getElementById("rs").onclick=()=>{if(confirm(t("resetQ"))){seed();save();toast(t("tReset"));render()}}}
 
 /* install + language */
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
 document.getElementById("installbtn").onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice.catch(()=>{});deferredPrompt=null}else document.getElementById("idlg").hidden=false};
 document.getElementById("iclose").onclick=()=>document.getElementById("idlg").hidden=true;
-document.getElementById("langsel").onchange=e=>{LANG=e.target.value;try{localStorage.setItem("emt-erp-lang",LANG)}catch(x){}render()};
-document.getElementById("logout").onclick=()=>{me=null;render()};
+document.getElementById("langsel").onchange=e=>{LANG=e.target.value;try{localStorage.setItem("emt-erp-lang",LANG)}catch(x){}render();if(TOUR)showStep(1)};
+document.getElementById("guidebtn").onclick=()=>setGuide(!GUIDE);
+document.getElementById("logout").onclick=()=>{if(TOUR)endTour();me=null;render()};
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
-load();render();
+/* ---------- guided tour (spotlight) ---------- */
+const TT={tour:["Start tour","Mula lawatan","เริ่มทัวร์"],tourNav:["Tour","Lawatan","ทัวร์"],next:["Next","Seterusnya","ถัดไป"],back:["Back","Kembali","ย้อนกลับ"],end:["End tour","Tamat","จบทัวร์"],done:["Finish","Selesai","เสร็จสิ้น"],of:["Step {a} of {b}","Langkah {a} daripada {b}","ขั้นที่ {a} จาก {b}"]};
+const T_LANG={s:"#langsel",h:["Language","Bahasa","ภาษา"],b:["Switch between English, Bahasa Melayu and Thai at any time. Every label, document name and note changes with it.","Tukar antara English, Bahasa Melayu dan Thai pada bila-bila masa. Semua label, nama dokumen dan nota akan bertukar bersama.","เปลี่ยนเป็นภาษาอังกฤษ มาเลย์ หรือไทยได้ทุกเมื่อ ป้ายกำกับ ชื่อเอกสาร และหมายเหตุทั้งหมดจะเปลี่ยนตาม"]};
+const TL_LOGIN=[
+ {s:".accts",h:["Choose a department","Pilih jabatan","เลือกแผนก"],b:["Tap a tile to fill in that department’s demo login. Each department sees a different part of the ERP.","Tekan satu petak untuk mengisi log masuk demo jabatan itu. Setiap jabatan melihat bahagian ERP yang berbeza.","แตะช่องเพื่อกรอกข้อมูลเข้าสู่ระบบทดลองของแผนกนั้น แต่ละแผนกจะเห็นส่วนของ ERP ที่ต่างกัน"]},
+ {s:"#lf",h:["Sign in","Log masuk","เข้าสู่ระบบ"],b:["Press Sign in. A short tour of your department’s pages starts after you log in.","Tekan Log masuk. Lawatan ringkas halaman jabatan anda akan bermula selepas log masuk.","กด เข้าสู่ระบบ ทัวร์สั้น ๆ ของหน้าแผนกคุณจะเริ่มหลังเข้าสู่ระบบ"]},
+ T_LANG,
+ {s:"#installbtn",h:["Install on your phone","Pasang di telefon","ติดตั้งบนโทรศัพท์"],b:["Add EMT ERP to your home screen so it opens like a normal app.","Tambah EMT ERP ke skrin utama supaya ia dibuka seperti aplikasi biasa.","เพิ่ม EMT ERP ไปที่หน้าจอหลักเพื่อเปิดใช้เหมือนแอปทั่วไป"]}
+];
+const TS=[
+ {v:"dash",s:"nav.side",h:["The menu","Menu","เมนู"],b:["Every page of the app is here. Each department only sees the pages it needs, so the menu changes with your login.","Semua halaman aplikasi ada di sini. Setiap jabatan hanya melihat halaman yang diperlukan, jadi menu berubah mengikut akaun log masuk.","ทุกหน้าของแอปอยู่ที่นี่ แต่ละแผนกจะเห็นเฉพาะหน้าที่จำเป็น เมนูจึงเปลี่ยนตามบัญชีที่เข้าสู่ระบบ"]},
+ {v:"dash",s:".kpis",h:["Your summary","Ringkasan anda","สรุปของคุณ"],b:["Start every day here. The first card shows how many documents are waiting for you.","Mulakan setiap hari di sini. Kad pertama menunjukkan berapa dokumen sedang menunggu anda.","เริ่มต้นทุกวันที่นี่ การ์ดแรกบอกจำนวนเอกสารที่รอคุณอยู่"]},
+ {v:"dash",s:"#g-tasks",h:["My actions","Tindakan saya","งานของฉัน"],b:["This is where you work. Press the green button to complete your step, and the document moves to the next department on its own. At approval steps, Reject sends it back.","Di sinilah anda bekerja. Tekan butang hijau untuk selesaikan langkah anda, dan dokumen bergerak sendiri ke jabatan seterusnya. Pada langkah kelulusan, Tolak menghantarnya semula.","นี่คือที่ทำงานของคุณ กดปุ่มสีเขียวเพื่อทำขั้นตอนของคุณให้เสร็จ แล้วเอกสารจะส่งต่อไปยังแผนกถัดไปเอง ในขั้นตอนอนุมัติ ปุ่ม ปฏิเสธ จะส่งเอกสารกลับ"]},
+ {v:"dash",s:"#g-orders",h:["Order status","Status pesanan","สถานะคำสั่งซื้อ"],b:["The latest orders, where each one is now and which department holds it.","Pesanan terkini, kedudukan setiap pesanan sekarang dan jabatan yang memegangnya.","คำสั่งซื้อล่าสุด ตำแหน่งปัจจุบันของแต่ละรายการ และแผนกที่ถืออยู่"]},
+ {v:"flow",s:".flowwrap,.vflow",h:["Document flow","Aliran dokumen","ลำดับเอกสาร"],b:["The whole journey of one order in 17 steps, from the customer’s request to the official receipt. Each box sits under the department that handles it.","Perjalanan penuh satu pesanan dalam 17 langkah, daripada permintaan pelanggan sehingga resit rasmi. Setiap kotak berada di bawah jabatan yang mengendalikannya.","เส้นทางทั้งหมดของคำสั่งซื้อหนึ่งรายการใน 17 ขั้นตอน ตั้งแต่ลูกค้าขอราคาจนถึงใบเสร็จรับเงิน แต่ละกล่องอยู่ใต้แผนกที่รับผิดชอบ"]},
+ {v:"flow",s:".flowwrap .step,.vflow .vstep",h:["Tap a step","Tekan satu langkah","แตะขั้นตอน"],b:["Tap any box to read its rule: who owns it, what to do and where it goes next. Amber numbers show orders waiting there.","Tekan mana-mana kotak untuk membaca peraturannya: siapa pemiliknya, apa yang perlu dibuat dan ke mana seterusnya. Nombor kuning menunjukkan pesanan yang menunggu di situ.","แตะกล่องใดก็ได้เพื่ออ่านกฎ: ใครรับผิดชอบ ต้องทำอะไร และส่งต่อไปที่ใด ตัวเลขสีส้มคือคำสั่งซื้อที่รออยู่"]},
+ {v:"jobs",s:"main .tw",h:["Orders","Pesanan","คำสั่งซื้อ"],b:["One row per order, with its current step and a progress bar across the 17 steps.","Satu baris untuk setiap pesanan, bersama langkah semasa dan bar kemajuan sepanjang 17 langkah.","หนึ่งแถวต่อหนึ่งคำสั่งซื้อ พร้อมขั้นตอนปัจจุบันและแถบความคืบหน้าตลอด 17 ขั้นตอน"]},
+ {v:"docs",s:".tabs",h:["Documents","Dokumen","เอกสาร"],b:["Every quotation, PO, invoice and receipt, each with its own reference number. Tap a code to filter.","Setiap sebut harga, PO, invois dan resit, masing-masing dengan nombor rujukan sendiri. Tekan kod untuk menapis.","ใบเสนอราคา ใบสั่งซื้อ ใบแจ้งหนี้ และใบเสร็จทุกฉบับ แต่ละฉบับมีเลขที่อ้างอิงของตัวเอง แตะรหัสเพื่อกรอง"]},
+ {v:"rfq",s:"#rf",who:["customer"],h:["New RFQ","RFQ baharu","RFQ ใหม่"],b:["Customers start every order here. Describe the tool, enter quantity and budget, then submit.","Pelanggan memulakan setiap pesanan di sini. Terangkan alat, masukkan kuantiti dan bajet, kemudian hantar.","ลูกค้าเริ่มคำสั่งซื้อทุกรายการที่นี่ อธิบายเครื่องมือ กรอกจำนวนและงบประมาณ แล้วส่ง"]},
+ {v:"hr",s:"#lvf",who:["finance","office","production"],h:["Apply for leave","Mohon cuti","ยื่นใบลา"],b:["Choose your dates and reason, then submit. HR approves it and you see the status here.","Pilih tarikh dan sebab, kemudian hantar. HR akan meluluskannya dan anda boleh melihat status di sini.","เลือกวันที่และเหตุผล แล้วส่ง ฝ่ายบุคคลจะอนุมัติ และคุณดูสถานะได้ที่นี่"]},
+ {v:"hr",s:"main .section",who:["hr","gm"],h:["Human resources","Sumber manusia","ทรัพยากรบุคคล"],b:["Staff records and leave requests. Approve or reject leave under Awaiting approval.","Rekod pekerja dan permohonan cuti. Luluskan atau tolak cuti di bawah Menunggu kelulusan.","ข้อมูลพนักงานและคำขอลา อนุมัติหรือปฏิเสธการลาได้ในส่วน รออนุมัติ"]},
+ {v:"spec",s:"main .tw",h:["Document rules","Spesifikasi dokumen","กฎเอกสาร"],b:["The rulebook: which department issues each document and where it goes next. Approval rows need the General Manager.","Buku peraturan: jabatan yang mengeluarkan setiap dokumen dan ke mana ia pergi seterusnya. Baris Kelulusan memerlukan Pengurus Besar.","คู่มือกฎ: แผนกใดออกเอกสารแต่ละฉบับ และส่งต่อไปที่ใด แถวอนุมัติต้องผ่านผู้จัดการทั่วไป"]},
+ {v:"audit",s:"main .tw",h:["Audit trail","Jejak audit","บันทึกการตรวจสอบ"],b:["Every sign-in, approval and rejection, with time and name. Use it to check who did what.","Setiap log masuk, kelulusan dan penolakan, bersama masa dan nama. Gunakannya untuk menyemak siapa buat apa.","ทุกการเข้าสู่ระบบ การอนุมัติ และการปฏิเสธ พร้อมเวลาและชื่อ ใช้ตรวจสอบว่าใครทำอะไร"]},
+ Object.assign({v:"dash"},T_LANG),
+ {v:"dash",s:"#guidebtn",h:["Guide on or off","Panduan hidup atau tutup","เปิดหรือปิดคำแนะนำ"],b:["Turn the blue numbered notes off once you know the app. Replay this tour any time from Tour in the menu.","Tutup nota bernombor biru bila anda sudah biasa. Ulang lawatan ini bila-bila masa melalui Lawatan dalam menu.","ปิดหมายเหตุตัวเลขสีน้ำเงินเมื่อคุ้นเคยกับแอปแล้ว เล่นทัวร์นี้ซ้ำได้ทุกเมื่อจาก ทัวร์ ในเมนู"]}
+];
+let TOUR=null;
+const tourKey=()=>"emt-erp-toured-"+(me||"login");
+function tourList(){if(!me)return TL_LOGIN;const pages=menu().map(m=>m[0]);return TS.filter(s=>(!s.who||s.who.includes(me))&&pages.includes(s.v))}
+function startTour(){TOUR={list:tourList(),i:0};document.getElementById("tour").hidden=false;showStep(1)}
+function endTour(){TOUR=null;document.getElementById("tour").hidden=true;try{localStorage.setItem(tourKey(),"1")}catch(e){}}
+function maybeTour(){let seen=false;try{seen=!!localStorage.getItem(tourKey())}catch(e){}if(GUIDE&&!seen)setTimeout(startTour,350)}
+function tourTarget(s){return s.s.split(",").map(q=>document.querySelector(q.trim())).find(e=>e&&e.offsetParent!==null&&e.getBoundingClientRect().height>0)}
+function showStep(dir){
+  if(!TOUR)return;const {list}=TOUR;
+  if(TOUR.i<0)TOUR.i=0;
+  if(TOUR.i>=list.length)return endTour();
+  const s=list[TOUR.i];
+  if(me&&s.v&&view!==s.v){view=s.v;selStep=null;render()}
+  const el=tourTarget(s);
+  if(!el){TOUR.i+=dir||1;return showStep(dir)}
+  const mob=window.innerWidth<=640,r0=el.getBoundingClientRect();
+  const inHeader=!!el.closest(".top");
+  if(!inHeader){const off=mob?125:110;window.scrollTo({top:Math.max(0,r0.top+window.scrollY-off),behavior:"auto"})}
+  const c=document.querySelector("#tour .tcard");
+  c.querySelector(".tstep").textContent=L(TT.of).replace("{a}",TOUR.i+1).replace("{b}",list.length);
+  c.querySelector("h3").textContent=L(s.h);
+  c.querySelector("p").textContent=L(s.b);
+  c.querySelector(".tdots").innerHTML=list.map((_,k)=>`<i class="${k===TOUR.i?"on":""}"></i>`).join("");
+  document.getElementById("tback").textContent=L(TT.back);document.getElementById("tback").disabled=TOUR.i===0;
+  document.getElementById("tnext").textContent=L(TOUR.i===list.length-1?TT.done:TT.next);
+  document.getElementById("tend").textContent=L(TT.end);
+  TOUR.el=el;placeTour();
+  document.getElementById("tnext").focus({preventScroll:true});
+}
+function placeTour(){
+  if(!TOUR||!TOUR.el)return;
+  const el=TOUR.el,r=el.getBoundingClientRect(),sp=document.querySelector("#tour .tspot"),c=document.querySelector("#tour .tcard");
+  const W=window.innerWidth,H=window.innerHeight,mob=W<=640,pad=6;
+  const ch=c.offsetHeight,cw=c.offsetWidth;
+  const topLim=el.closest(".top")?0:(mob?112:64),botLim=mob?H-ch-24:H-8;
+  const top=Math.max(r.top-pad,topLim),bot=Math.min(r.bottom+pad,botLim);
+  sp.style.left=Math.max(r.left-pad,4)+"px";sp.style.width=Math.min(r.width+pad*2,W-8)+"px";
+  sp.style.top=top+"px";sp.style.height=Math.max(bot-top,24)+"px";
+  if(mob){c.style.left="";c.style.top="";return}
+  let y=bot+12;if(y+ch>H-8)y=top-ch-12;if(y<8)y=Math.min(H-ch-8,Math.max(8,top+12));
+  let x=Math.min(Math.max(8,r.left),W-cw-8);
+  if(r.height>H*0.55){x=W-cw-16;y=H-ch-16}
+  c.style.left=x+"px";c.style.top=y+"px";
+}
+document.getElementById("tnext").onclick=()=>{TOUR.i++;showStep(1)};
+document.getElementById("tback").onclick=()=>{TOUR.i--;showStep(-1)};
+document.getElementById("tend").onclick=endTour;
+document.addEventListener("click",e=>{if(e.target.closest("[data-tour]"))startTour()});
+document.addEventListener("keydown",e=>{if(!TOUR)return;if(e.key==="Escape")endTour();else if(e.key==="ArrowRight"){TOUR.i++;showStep(1)}else if(e.key==="ArrowLeft"&&TOUR.i>0){TOUR.i--;showStep(-1)}});
+window.addEventListener("resize",placeTour);window.addEventListener("scroll",placeTour,{passive:true});
+
+load();render();maybeTour();
 
 </script>
 </body>
